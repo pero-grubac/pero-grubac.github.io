@@ -2,8 +2,9 @@
 // The command palette, on every page: ⌘K / Ctrl K
 // or the masthead's Search pill opens it. It lists the sections and
 // pages, every project (its case study, or its entry in the index when it
-// has none), "Open {title} app ↗" for every live app, the ↗ saying that it
-// opens in a new tab, and "Copy email". One theme, so
+// has none), "Open {title} app ↗" for every live app and "Open {title} live
+// demo: {app} ↗" for a system's demo, the ↗ saying that it opens in a new
+// tab, and "Copy email". One theme, so
 // no "Toggle theme". Each row is a real link where it can be, so a middle
 // click or "Open in new tab" works too. Behaviour: scripts/palette.ts.
 import { getProjects, KIND_NOUNS } from "../lib/projects";
@@ -34,7 +35,16 @@ const rows: Row[] = [
     const own: Row = p.caseStudy
       ? { label: p.title, hint: `${kind} · case study`, href: `/projects/${p.slug}/`, keywords: p.stack.join(" ") }
       : { label: p.title, hint: `${kind} · details`, href: `/#p-${p.slug}`, keywords: p.stack.join(" ") };
-    return p.links.live ? [own, { label: `Open ${p.title} app`, hint: kind, href: p.links.live, external: true }] : [own];
+    const app: Row[] = p.links.live ? [{ label: `Open ${p.title} app`, hint: kind, href: p.links.live, external: true }] : [];
+    // A system's live demo, one row per app; free hosting can take a minute to wake
+    const demos: Row[] = p.links.demos.map((d) => ({
+      label: `Open ${p.title} live demo: ${d.label}`,
+      hint: p.links.demoNote ? "live demo · slow first load" : "live demo",
+      href: d.url,
+      external: true,
+      keywords: "demo live",
+    }));
+    return [own, ...demos, ...app];
   }),
   { label: "Copy email", hint: site.email, copy: site.email },
 ];

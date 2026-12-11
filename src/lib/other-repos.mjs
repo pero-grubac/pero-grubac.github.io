@@ -2,7 +2,8 @@
 // This site is the GitHub Pages user site; other repos are served as project
 // pages under the same domain. Their paths are taken:
 // astro.config.mjs fails the build when a page would use one, and the
-// content schema accepts a live app on this domain only at one of them.
+// content schema accepts a live app or a system's live demo on this domain
+// only at one of them.
 // Plain JS, so astro.config.mjs can import it too.
 
 export const SITE = "https://pero-grubac.github.io";
@@ -21,4 +22,7 @@ export const OTHER_REPOS = [
   "yamb-table",
   "brick-breaker",
   "Monte-Carlo-based-Pi-Calculator-py",
+  // Incident Alert's live demo: the public app and the moderation app
+  "IncidentAlertFrontend",
+  "IncidentAlertFrontend-Mangement",
 ];

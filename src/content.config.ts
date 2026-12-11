@@ -66,6 +66,26 @@ const projects = defineCollection({
             .default([]),
           apk: z.string().regex(GITHUB, "apk URL must be under github.com/pero-grubac/").optional(),
           privateRepo: z.boolean().optional(),
+          // A system's live demo: one "Open live demo" link per app, e.g.
+          // { label: "Public app", url: "https://pero-grubac.github.io/IncidentAlertFrontend/" }
+          demos: z
+            .array(
+              z
+                .object({
+                  label: text,
+                  url: z
+                    .string()
+                    .regex(LIVE, `links.demos: an absolute https URL, such as ${SITE}/IncidentAlertFrontend/`)
+                    .refine(
+                      (url) => !ON_SITE.test(url) || APP_PATHS.has(url),
+                      "links.demos on this domain must be one of the other repos' apps (src/lib/other-repos.mjs)"
+                    ),
+                })
+                .strict()
+            )
+            .default([]),
+          // One line under the demo links, e.g. that free hosting is slow to wake
+          demoNote: text.optional(),
         })
         .strict(),
       // Path relative to this file, e.g. ../../assets/live/devkit.webp
@@ -123,6 +143,9 @@ const projects = defineCollection({
         fail("applicationCategory is required for kind 'live' and only for it", ["applicationCategory"]);
       if ((p.kind === "live") !== Boolean(p.links.live)) fail("links.live is required for kind 'live' and only for it", ["links", "live"]);
       if (p.links.apk && p.kind !== "mobile") fail("links.apk is for mobile apps", ["links", "apk"]);
+      // A live app opens with links.live and belongs in /apps/; a demo is for the rest
+      if (p.links.demos.length && p.kind === "live") fail("a live app uses links.live, not links.demos", ["links", "demos"]);
+      if (p.links.demoNote && !p.links.demos.length) fail("links.demoNote goes with links.demos", ["links", "demoNote"]);
       if (Boolean(p.links.privateRepo) !== (p.links.repos.length === 0))
         fail("either list the repos, or set privateRepo: true with no repos", ["links", "repos"]);
       if (p.links.repos.length === 1 && p.links.repos[0]!.label !== "Source")

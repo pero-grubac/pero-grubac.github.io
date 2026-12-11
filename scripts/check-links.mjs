@@ -1,5 +1,5 @@
 // Checks every URL in the project content (src/content/projects/*.md): live
-// apps, repos and APK downloads, all absolute (the apps of the other repos
+// apps, live demos, repos and APK downloads, all absolute (the apps of the other repos
 // on this domain too, such as https://pero-grubac.github.io/devkit/).
 // Redirects are followed; each link must end in a 200, otherwise the script
 // exits with 1.
@@ -21,6 +21,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".md"))) {
   const p = frontmatter(file);
   const add = (what, url) => links.push({ order: p.order, project: p.slug, what, url });
   if (p.links?.live) add("live", p.links.live);
+  for (const d of p.links?.demos ?? []) add(`demo: ${d.label}`, d.url);
   for (const r of p.links?.repos ?? []) add(`repo: ${r.label}`, r.url);
   if (p.links?.apk) add("apk", p.links.apk);
 }
