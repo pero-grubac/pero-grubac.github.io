@@ -77,7 +77,7 @@ test.describe("home at 1440", () => {
     expect(await page.inputValue("#q"), "q=C%23 restores C#").toBe("C#");
   });
 
-  test("the live demos of Incident Alert and Bookstore, and only there", async ({ page }) => {
+  test("the live demos of Incident Alert, eMobilityHub and Bookstore, and only there", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     const feature = page.locator("#incident-alert");
     const demos = feature.locator('.links a:has-text("Open live demo")');
@@ -109,7 +109,18 @@ test.describe("home at 1440", () => {
     await expect(bookstore.getByRole("link", { name: "Open live demo of Bookstore", exact: true })).toHaveCount(1);
     await expect(bookstore.getByRole("link", { name: "Swagger UI of Bookstore", exact: true })).toHaveCount(1);
     await expect(bookstore.locator(".demo-note")).toHaveText("The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.");
-    await expect(page.locator('#systems .feature:not(#incident-alert, #bookstore) :text("Open live demo")'), "the other systems have none").toHaveCount(0);
+    // eMobilityHub: only its launcher, which wakes the services and lists the accounts
+    const hub = page.locator("#e-mobility-hub");
+    expect(await hub.locator(".links a").evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
+      ["Read the case study: eMobilityHub →", "/projects/e-mobility-hub/", ""],
+      ["Open live demo of eMobilityHub ↗", "https://pero-grubac.github.io/e-Mobility-Hub/", "_blank"],
+      ["Source code for eMobilityHub ↗", "https://github.com/pero-grubac/e-Mobility-Hub", "_blank"],
+    ]);
+    await expect(hub.locator(".demo-note")).toHaveText(
+      "The demo runs on free hosting that sleeps when idle, so the first load can take up to two minutes while it wakes up. The launcher page lists the demo accounts for every role."
+    );
+    await expect(hub.locator('a[href*="onrender.com"]'), "never a Render address").toHaveCount(0);
+    await expect(page.locator('#systems .feature:not(#incident-alert, #e-mobility-hub, #bookstore) :text("Open live demo")'), "the other systems have none").toHaveCount(0);
     await expect(page.locator('#systems .feature:not(#bookstore) :text("Swagger UI")'), "and no Swagger UI").toHaveCount(0);
   });
 

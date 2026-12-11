@@ -11,6 +11,10 @@ flow: "Angular → Nginx → Spring Boot API + JSP apps → MySQL"
 highlights: []
 stack: ["Spring Boot", "Java", "Angular", "TypeScript", "JSP", "MySQL", "Spring Security", "Flyway", "OpenAPI", "Leaflet", "Testcontainers", "Docker", "Nginx", "JWT"]
 links:
+  # Only the launcher: it wakes the services and lists the demo accounts
+  demos:
+    - url: "https://pero-grubac.github.io/e-Mobility-Hub/"
+  demoNote: "The demo runs on free hosting that sleeps when idle, so the first load can take up to two minutes while it wakes up. The launcher page lists the demo accounts for every role."
   repos:
     - label: "Source"
       url: "https://github.com/pero-grubac/e-Mobility-Hub"
