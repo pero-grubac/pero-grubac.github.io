@@ -26,7 +26,7 @@ caseStudy: true
 I built eMobilityHub as a rental platform for electric cars, bicycles and scooters, for a fictional rental company. It is four applications on one MySQL database, one for each kind of user:
 
 - **Employees** use an Angular back office. Administrators manage the fleet, manufacturers, clients and employees and import vehicles from CSV. Operators follow the rentals and see every vehicle on a map, coloured by its status. Managers can do both, and they also set the rental prices and read the revenue and fault statistics.
-- **Clients** use a mobile-first web shop built with JSP. They register, pick a vehicle, set the start location, show an ID document and a driver's licence for a car, pay by card, ride with a live clock and running price, and get a PDF invoice when they finish. They can also report a broken vehicle and see all their rentals.
+- **Clients** use a mobile-first web shop built with JSP. They register, pick a vehicle, set the start location on a map, show an ID document and a driver's licence for a car, pay by card, ride with a live clock and running price, and get a PDF invoice when they finish. They can also report a broken vehicle and see all their rentals.
 - **Managers** publish promotions and announcements in a separate JSP portal, and both are also available as RSS feeds.
 - A **Spring Boot API** sits behind the back office and the promotions portal.
 
