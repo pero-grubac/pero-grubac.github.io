@@ -57,6 +57,17 @@ test.describe("/apps/ at 1440", () => {
 test.describe("case studies at 1440", () => {
   test.use(desktop);
 
+  test("a system: eMobilityHub, its live demo launcher", async ({ page }) => {
+    await page.goto("/projects/e-mobility-hub/", { waitUntil: "networkidle" });
+    const links = page.locator(".primary a");
+    expect(await links.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([["https://pero-grubac.github.io/e-Mobility-Hub/", "_blank"]]);
+    await expect(page.getByRole("link", { name: "Open live demo of eMobilityHub", exact: true })).toHaveCount(1);
+    await expect(page.locator(".primary .demo-note")).toHaveText(
+      "The demo runs on free hosting that sleeps when idle, so the first load can take up to two minutes while it wakes up. The launcher page lists the demo accounts for every role."
+    );
+    await expect(page.locator('main a[href*="onrender.com"], article a[href*="onrender.com"]'), "never a Render address").toHaveCount(0);
+  });
+
   test("a system: Bookstore, its live demo and Swagger UI", async ({ page }) => {
     await page.goto("/projects/bookstore/", { waitUntil: "networkidle" });
     expect(await page.$$eval(".crumbs li", (lis) => lis.map((l) => l.textContent!.trim()).join(" / "))).toBe("Home / Systems / Bookstore");

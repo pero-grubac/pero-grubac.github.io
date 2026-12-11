@@ -62,17 +62,24 @@ test.describe("palette at 1440", () => {
     expect(labels.slice(0, 6)).toEqual(["Home", "About", "Systems", "Index of projects", "Browser apps", "Contact"]);
     expect(labels.at(-1)).toBe("Copy email");
     // 31 projects, "Open … app ↗" for the 13 live apps, the 2 apps of
-    // Incident Alert's live demo, and Bookstore's live demo and Swagger UI;
-    // one theme, so no theme toggle
-    expect(labels.length).toBe(6 + 31 + 13 + 2 + 2 + 1);
+    // Incident Alert's live demo, eMobilityHub's live demo, and Bookstore's
+    // live demo and Swagger UI; one theme, so no theme toggle
+    expect(labels.length).toBe(6 + 31 + 13 + 2 + 1 + 2 + 1);
     const opens = labels.filter((l) => l?.startsWith("Open ") && !l.includes("live demo") && !l.includes("Swagger UI"));
     expect(opens).toHaveLength(13);
     expect(opens).toContain("Open Brick Breaker app ↗");
     expect(opens.every((l) => / app ↗$/.test(l!))).toBe(true);
     // the live demos, right after their system's case study row
     const demos = labels.filter((l) => l?.includes("live demo"));
-    expect(demos).toEqual(["Open Incident Alert live demo: Public app ↗", "Open Incident Alert live demo: Moderation app ↗", "Open Bookstore live demo ↗"]);
+    expect(demos).toEqual([
+      "Open Incident Alert live demo: Public app ↗",
+      "Open Incident Alert live demo: Moderation app ↗",
+      "Open eMobilityHub live demo ↗",
+      "Open Bookstore live demo ↗",
+    ]);
     expect(labels[labels.indexOf("Incident Alert") + 1]).toBe(demos[0]);
+    expect(labels[labels.indexOf("eMobilityHub") + 1]).toBe("Open eMobilityHub live demo ↗");
+    await expect(page.locator('#pal-list a[target=_blank][href="https://pero-grubac.github.io/e-Mobility-Hub/"] .hint')).toHaveText("live demo · slow first load");
     expect(labels.slice(labels.indexOf("Bookstore") + 1, labels.indexOf("Bookstore") + 3)).toEqual(["Open Bookstore live demo ↗", "Open Bookstore Swagger UI ↗"]);
     await expect(page.locator('#pal-list a[target=_blank][href="https://pero-grubac.github.io/IncidentAlertFrontend/"] .hint')).toHaveText("live demo · slow first load");
     await expect(page.locator('#pal-list a[target=_blank][href="https://pero-grubac.github.io/IncidentAlertFrontend-Mangement/"]')).toHaveCount(1);

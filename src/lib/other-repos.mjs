@@ -27,4 +27,6 @@ export const OTHER_REPOS = [
   "IncidentAlertFrontend-Mangement",
   // Bookstore's live demo
   "bookstore-demo-web",
+  // eMobilityHub's live demo launcher
+  "e-Mobility-Hub",
 ];

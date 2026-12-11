@@ -257,9 +257,13 @@ ffmpeg -i recording.mp4 -an -c:v libx264 -preset veryslow -crf 26 -profile:v hig
 ffmpeg -i recording.mp4 -an -c:v libsvtav1 -preset 4 -crf 46 -svtav1-params scm=1:tune=0 $COLOR demo.webm
 ```
 
-eMobilityHub's demo is made exactly this way: 44.7 s through the client
+eMobilityHub's demo is made exactly this way: 45.9 s through the client
 phone app, the operator, the manager, the admin and the promotions portal,
-at 2.09 MB (MP4) and 1.75 MB (WebM). Bookstore's uses the same settings:
+at 2.72 MB (MP4) and 2.37 MB (WebM). Its recording is full-range BT.601
+(`yuvj420p`), so both commands also get
+`-vf "scale=in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p"`,
+which converts it to the limited-range BT.709 the other demos use instead
+of only relabelling it. Bookstore's uses the same settings:
 42.5 s through the shop as a customer, the admin and Swagger UI, at 2.74 MB
 (MP4) and 1.55 MB (WebM).
 
