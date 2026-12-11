@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 slug: repohealth
 title: "RepoHealth"
 kind: live

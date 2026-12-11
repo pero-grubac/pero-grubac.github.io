@@ -25,4 +25,6 @@ export const OTHER_REPOS = [
   // Incident Alert's live demo: the public app and the moderation app
   "IncidentAlertFrontend",
   "IncidentAlertFrontend-Mangement",
+  // Bookstore's live demo
+  "bookstore-demo-web",
 ];

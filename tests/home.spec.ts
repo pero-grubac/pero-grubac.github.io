@@ -16,17 +16,17 @@ test.describe("home at 1440", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("video"), "no <video> until one is played").toHaveCount(0);
     const flows = await page.$$eval(".flow", (els) => els.map((e) => e.textContent ?? ""));
-    expect(flows, "four architecture lines").toHaveLength(4);
+    expect(flows, "five architecture lines").toHaveLength(5);
     expect(flows.filter((f) => /\d/.test(f)), "no counts in the architecture lines").toEqual([]);
     const levels = await page.$$eval("h1, h2, h3", (hs) => hs.map((h) => +h.tagName[1]!));
     expect(levels.every((l, i) => i === 0 || l <= levels[i - 1]! + 1), "heading levels never skip: " + levels.join("")).toBe(true);
 
     const counts = await page.$$eval("[data-filter]", (bs) => bs.map((b) => `${(b as HTMLElement).dataset.filter}=${b.querySelector("[data-count]")!.textContent}`));
-    expect(counts.join(",")).toBe("=27,live=13,web=2,mobile=3,desktop=7,tool=2");
+    expect(counts.join(",")).toBe("=26,live=13,web=1,mobile=3,desktop=7,tool=2");
     const contents = await page.$$eval(".contents a", (as) => as.map((a) => a.textContent!.replace(/\s+/g, " ").trim()));
-    expect(contents).toContain("Index of projects 27 projects");
+    expect(contents).toContain("Index of projects 26 projects");
     expect(contents).toContain("Browser apps 13 apps");
-    expect(contents, "every system has its note").toEqual(expect.arrayContaining(["Incident Alert system", "Online Library System system"]));
+    expect(contents, "every system has its note").toEqual(expect.arrayContaining(["Incident Alert system", "Online Library System system", "Bookstore system"]));
     await expect(page.locator("#apps .num")).toHaveText("13");
     await expect(page.locator("#apps li"), "three teaser screenshots").toHaveCount(3);
     for (const hint of KEY_HINTS) await expect(page.locator(hint), `${hint}: shown with a mouse`).toBeVisible();
@@ -36,13 +36,13 @@ test.describe("home at 1440", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     await page.fill("#q", "react");
     const kinds = await visibleKinds(page);
-    expect(kinds, "react → 7 entries").toHaveLength(7);
-    expect(kinds.slice(0, 2), "matching systems first").toEqual(["system", "system"]);
-    expect(kinds.slice(2)).not.toContain("system");
-    await expect(page.locator('[data-filter=""] [data-count]'), "All counts the systems while searching").toHaveText("7");
+    expect(kinds, "react → 8 entries").toHaveLength(8);
+    expect(kinds.slice(0, 3), "matching systems first").toEqual(["system", "system", "system"]);
+    expect(kinds.slice(3)).not.toContain("system");
+    await expect(page.locator('[data-filter=""] [data-count]'), "All counts the systems while searching").toHaveText("8");
     await expect(page.locator('[data-filter="live"] [data-count]')).not.toHaveText("");
     expect(await hash(page)).toBe("#projects?q=react");
-    await expect(page.locator("[data-status]")).toHaveText("7 projects match “react”");
+    await expect(page.locator("[data-status]")).toHaveText("8 projects match “react”");
     // the counts just changed under the buttons, so a click can land as the row
     // settles; picking Live again is harmless, so retry until it is pressed
     const live = page.locator('[data-filter="live"]');
@@ -60,7 +60,7 @@ test.describe("home at 1440", () => {
     expect(await visible(page), "Clear search keeps the kind").toBe(13);
     expect(await activeId(page), "Clear search focuses the box").toBe("q");
     await page.click('[data-filter=""]');
-    expect(await visible(page)).toBe(27);
+    expect(await visible(page)).toBe(26);
     expect(await hash(page)).toBe("#projects");
     await page.fill("#q", "spring boot");
     expect((await visibleKinds(page)).filter((k) => k === "system"), "spring boot finds the two Spring Boot systems").toHaveLength(2);
@@ -77,7 +77,7 @@ test.describe("home at 1440", () => {
     expect(await page.inputValue("#q"), "q=C%23 restores C#").toBe("C#");
   });
 
-  test("Incident Alert's live demo, and only there", async ({ page }) => {
+  test("the live demos of Incident Alert and Bookstore, and only there", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     const feature = page.locator("#incident-alert");
     const demos = feature.locator('.links a:has-text("Open live demo")');
@@ -97,7 +97,20 @@ test.describe("home at 1440", () => {
       "Source code for Incident Alert",
       "Source code for Incident Alert",
     ]);
-    await expect(page.locator('#systems .feature:not(#incident-alert) :text("Open live demo")'), "the other systems have none").toHaveCount(0);
+    // Bookstore: one demo, so no app label, and its Swagger UI
+    const bookstore = page.locator("#bookstore");
+    expect(await bookstore.locator(".links a").evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
+      ["Read the case study: Bookstore →", "/projects/bookstore/", ""],
+      ["Open live demo of Bookstore ↗", "https://pero-grubac.github.io/bookstore-demo-web/", "_blank"],
+      ["Swagger UI of Bookstore ↗", "https://bookstore-demo-api.onrender.com/docs", "_blank"],
+      ["Source code for Bookstore: API ↗", "https://github.com/pero-grubac/bookstore-demo-api", "_blank"],
+      ["Source code for Bookstore: Web ↗", "https://github.com/pero-grubac/bookstore-demo-web", "_blank"],
+    ]);
+    await expect(bookstore.getByRole("link", { name: "Open live demo of Bookstore", exact: true })).toHaveCount(1);
+    await expect(bookstore.getByRole("link", { name: "Swagger UI of Bookstore", exact: true })).toHaveCount(1);
+    await expect(bookstore.locator(".demo-note")).toHaveText("The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.");
+    await expect(page.locator('#systems .feature:not(#incident-alert, #bookstore) :text("Open live demo")'), "the other systems have none").toHaveCount(0);
+    await expect(page.locator('#systems .feature:not(#bookstore) :text("Swagger UI")'), "and no Swagger UI").toHaveCount(0);
   });
 
   test("#p-<slug> opens that entry", async ({ page }) => {

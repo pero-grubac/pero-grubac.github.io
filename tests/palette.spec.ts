@@ -61,19 +61,23 @@ test.describe("palette at 1440", () => {
     const labels = await rows(page);
     expect(labels.slice(0, 6)).toEqual(["Home", "About", "Systems", "Index of projects", "Browser apps", "Contact"]);
     expect(labels.at(-1)).toBe("Copy email");
-    // 31 projects, "Open … app ↗" for the 13 live apps and the 2 apps of
-    // Incident Alert's live demo; one theme, so no theme toggle
-    expect(labels.length).toBe(6 + 31 + 13 + 2 + 1);
-    const opens = labels.filter((l) => l?.startsWith("Open ") && !l.includes("live demo"));
+    // 31 projects, "Open … app ↗" for the 13 live apps, the 2 apps of
+    // Incident Alert's live demo, and Bookstore's live demo and Swagger UI;
+    // one theme, so no theme toggle
+    expect(labels.length).toBe(6 + 31 + 13 + 2 + 2 + 1);
+    const opens = labels.filter((l) => l?.startsWith("Open ") && !l.includes("live demo") && !l.includes("Swagger UI"));
     expect(opens).toHaveLength(13);
     expect(opens).toContain("Open Brick Breaker app ↗");
     expect(opens.every((l) => / app ↗$/.test(l!))).toBe(true);
-    // the live demo, right after its system's case study row
+    // the live demos, right after their system's case study row
     const demos = labels.filter((l) => l?.includes("live demo"));
-    expect(demos).toEqual(["Open Incident Alert live demo: Public app ↗", "Open Incident Alert live demo: Moderation app ↗"]);
+    expect(demos).toEqual(["Open Incident Alert live demo: Public app ↗", "Open Incident Alert live demo: Moderation app ↗", "Open Bookstore live demo ↗"]);
     expect(labels[labels.indexOf("Incident Alert") + 1]).toBe(demos[0]);
+    expect(labels.slice(labels.indexOf("Bookstore") + 1, labels.indexOf("Bookstore") + 3)).toEqual(["Open Bookstore live demo ↗", "Open Bookstore Swagger UI ↗"]);
     await expect(page.locator('#pal-list a[target=_blank][href="https://pero-grubac.github.io/IncidentAlertFrontend/"] .hint')).toHaveText("live demo · slow first load");
     await expect(page.locator('#pal-list a[target=_blank][href="https://pero-grubac.github.io/IncidentAlertFrontend-Mangement/"]')).toHaveCount(1);
+    await expect(page.locator('#pal-list a[target=_blank][href="https://pero-grubac.github.io/bookstore-demo-web/"] .hint')).toHaveText("live demo · slow first load");
+    await expect(page.locator('#pal-list a[target=_blank][href="https://bookstore-demo-api.onrender.com/docs"] .hint')).toHaveText("API docs · slow first load");
     expect(labels.join(" ")).not.toMatch(/theme/i);
     // screen readers hear what the ↗ shows
     await expect(page.getByRole("option", { name: /^Open Brick Breaker app\s*\(opens in a new tab\)/ })).toHaveCount(1);

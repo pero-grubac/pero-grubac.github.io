@@ -1,8 +1,8 @@
 ---
-// A project's actions, in the same order everywhere: case study, live demos,
-// open app, APK, then one Source link per repo or a "Private repo" label,
-// and the demo's note under them. The visible text stays short; the
-// accessible name says which project.
+// A project's actions, in the same order everywhere: case study, live demos
+// and their Swagger UI, open app, APK, then one Source link per repo or a
+// "Private repo" label, and the demo's note under them. The visible text
+// stays short; the accessible name says which project.
 import type { Project } from "../lib/projects";
 
 interface Props {
@@ -33,10 +33,18 @@ const { project: p, caseStudy = false, short = false, actions = true, repos = tr
     actions &&
       p.links.demos.map((demo) => (
         <a class="lnk" href={demo.url} target="_blank" rel="noopener">
-          Open live demo<span class="sr-only"> of {p.title}</span>: {demo.label}
+          Open live demo<span class="sr-only"> of {p.title}</span>{demo.label && `: ${demo.label}`}
           <span aria-hidden="true"> ↗</span>
         </a>
       ))
+  }
+  {
+    actions && p.links.apiDocs && (
+      <a class="lnk" href={p.links.apiDocs} target="_blank" rel="noopener">
+        Swagger UI<span class="sr-only"> of {p.title}</span>
+        <span aria-hidden="true"> ↗</span>
+      </a>
+    )
   }
   {
     actions && p.links.live && (

@@ -67,12 +67,13 @@ const projects = defineCollection({
           apk: z.string().regex(GITHUB, "apk URL must be under github.com/pero-grubac/").optional(),
           privateRepo: z.boolean().optional(),
           // A system's live demo: one "Open live demo" link per app, e.g.
-          // { label: "Public app", url: "https://pero-grubac.github.io/IncidentAlertFrontend/" }
+          // { label: "Public app", url: "https://pero-grubac.github.io/IncidentAlertFrontend/" };
+          // a single demo can leave the label out
           demos: z
             .array(
               z
                 .object({
-                  label: text,
+                  label: text.optional(),
                   url: z
                     .string()
                     .regex(LIVE, `links.demos: an absolute https URL, such as ${SITE}/IncidentAlertFrontend/`)
@@ -84,6 +85,8 @@ const projects = defineCollection({
                 .strict()
             )
             .default([]),
+          // The live demo's API documentation (Swagger UI), shown as "Swagger UI"
+          apiDocs: z.string().regex(LIVE, "links.apiDocs: an absolute https URL").optional(),
           // One line under the demo links, e.g. that free hosting is slow to wake
           demoNote: text.optional(),
         })
@@ -146,6 +149,9 @@ const projects = defineCollection({
       // A live app opens with links.live and belongs in /apps/; a demo is for the rest
       if (p.links.demos.length && p.kind === "live") fail("a live app uses links.live, not links.demos", ["links", "demos"]);
       if (p.links.demoNote && !p.links.demos.length) fail("links.demoNote goes with links.demos", ["links", "demoNote"]);
+      if (p.links.apiDocs && !p.links.demos.length) fail("links.apiDocs belongs to a live demo (links.demos)", ["links", "apiDocs"]);
+      if (p.links.demos.length > 1 && p.links.demos.some((d) => !d.label))
+        fail("with several demos, label each by its app (Public app, Moderation app, …)", ["links", "demos"]);
       if (Boolean(p.links.privateRepo) !== (p.links.repos.length === 0))
         fail("either list the repos, or set privateRepo: true with no repos", ["links", "repos"]);
       if (p.links.repos.length === 1 && p.links.repos[0]!.label !== "Source")

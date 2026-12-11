@@ -21,7 +21,7 @@
 
 ## 📌 Project Overview
 
-A static portfolio for a backend developer. The four systems come first, each as a feature with its architecture line, a demo video that plays only when you ask for it, and a case study with an architecture diagram. Every other project is a one-line entry in an index that opens on demand, with search and kind filters, and the browser apps have a gallery of their own.
+A static portfolio for a backend developer. The five systems come first, each as a feature with its architecture line, a demo video that plays only when you ask for it, and a case study with an architecture diagram. Every other project is a one-line entry in an index that opens on demand, with search and kind filters, and the browser apps have a gallery of their own.
 
 Each project is one Markdown file. A strict schema checks it at build time, and every count on the site is computed from those files.
 
@@ -46,6 +46,7 @@ Each project is one Markdown file. A strict schema checks it at build time, and 
 2. **eMobilityHub**: electric vehicle rental platform, four apps on one database (Spring Boot · Angular · JSP · MySQL · Docker)
 3. **Chat Room**: secure forum with 2FA, OAuth2, WAF, SIEM and TLS on every hop (Spring Boot · React · JWT · Docker)
 4. **Online Library System**: seven Java apps (REST · TCP/TLS sockets · UDP multicast · RabbitMQ · RMI · Redis)
+5. **Bookstore**: online bookshop with a live demo, orders that reserve stock and a worker that sends the e-mail (FastAPI · PostgreSQL · Redis · Celery · React)
 
 **Index**:
 
@@ -109,7 +110,7 @@ pero-grubac.github.io/
 │   ├── types/                 Declarations for the two build packages that ship none
 │   └── styles/                tokens.css (design tokens), global.css
 ├── public/                    robots.txt; assets/: demo videos and avatar, served at /assets/
-├── scripts/check-links.mjs    Checks every live, repo and APK link in the content
+├── scripts/check-links.mjs    Checks every live, demo, API docs, repo and APK link in the content
 ├── tests/                     Playwright: home, other pages, palette, axe, and the build output (SEO)
 ├── playwright.config.ts       Runs the tests against `astro preview` of dist/
 ├── lighthouserc.json          Lighthouse on mobile for home, /apps/ and a case study, and its targets
@@ -143,7 +144,7 @@ npm run build      # static site in dist/
 npm run preview    # serves dist/
 npm test           # Playwright tests of the built site (run npm run build first)
 npm run lighthouse # Lighthouse on mobile for home, /apps/ and a case study (needs Chrome)
-npm run check:links  # every live, repo and APK link in the content must return 200
+npm run check:links  # every live, demo, API docs, repo and APK link in the content must return 200
 ```
 
 ### Adding a project
@@ -210,6 +211,9 @@ The case study, in Markdown (see below).
 | `links.live` | Exactly for `live`: an absolute `https://` URL. An app from another repo on this domain must be listed in `src/lib/other-repos.mjs`, which also keeps this site off its path |
 | `links.repos` | `{ label, url }` under `github.com/pero-grubac/`: one repo is labelled `Source`, several by their part (`Backend`, `Frontend`). A private repo: `repos: []` and `privateRepo: true`, which shows "Private repo" and never links it |
 | `links.apk` | Mobile apps only: the latest release's download |
+| `links.demos` | Not for `live`: a system's live demo, `{ label?, url }` per app, shown as "Open live demo ↗" (with `: label` when there are several). On this domain, listed in `src/lib/other-repos.mjs` |
+| `links.apiDocs` | With `links.demos`: the demo's Swagger UI, shown as "Swagger UI ↗" |
+| `links.demoNote` | With `links.demos`: one line under the links, such as that free hosting takes a minute to wake |
 | `image`, `imageAlt` | Together; the path is relative to the project file. Without a screenshot, list `commands` instead (slash commands, shown as a code block) |
 | `video` | Systems only: `/assets/<folder>/demo.mp4`, with `demo.webm` beside it |
 | `applicationCategory` | Exactly for `live`: `DeveloperApplication`, `EducationalApplication`, `EntertainmentApplication`, `GameApplication` or `UtilitiesApplication` |
@@ -255,7 +259,9 @@ ffmpeg -i recording.mp4 -an -c:v libsvtav1 -preset 4 -crf 46 -svtav1-params scm=
 
 eMobilityHub's demo is made exactly this way: 44.7 s through the client
 phone app, the operator, the manager, the admin and the promotions portal,
-at 2.09 MB (MP4) and 1.75 MB (WebM).
+at 2.09 MB (MP4) and 1.75 MB (WebM). Bookstore's uses the same settings:
+42.5 s through the shop as a customer, the admin and Swagger UI, at 2.74 MB
+(MP4) and 1.55 MB (WebM).
 
 `scm=1` is SVT-AV1's screen-content mode, which keeps UI text sharp. With a
 photo or a map behind the UI it costs more than it saves, so Chat Room and

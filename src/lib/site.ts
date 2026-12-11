@@ -15,7 +15,7 @@ export const site = {
   stack: {
     Languages: ["Java", "C#", "Python", "JavaScript", "TypeScript", "Dart"],
     Frameworks: ["Spring Boot", "ASP.NET", "FastAPI", "Flutter", "React", "Angular", "Django", "WPF", "SvelteKit", "Godot"],
-    Infrastructure: ["Docker", "RabbitMQ", "PostgreSQL", "MySQL", "Redis", "Nginx", "OpenSSL", "Testcontainers"],
-    Tools: ["Canvas", "PWA", "Vite", "Playwright"],
+    Infrastructure: ["Docker", "RabbitMQ", "Celery", "PostgreSQL", "MySQL", "Redis", "Nginx", "OpenSSL", "Testcontainers"],
+    Tools: ["SQLAlchemy", "Alembic", "pytest", "Vitest", "Canvas", "PWA", "Vite", "Playwright"],
   },
 } as const;

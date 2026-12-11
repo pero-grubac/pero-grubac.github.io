@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 7
 slug: git-discord-bot
 title: "GitHub Discord Bot"
 kind: tool
