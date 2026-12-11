@@ -1,7 +1,7 @@
 ---
 // Case study, one page per project with
 // caseStudy: true: breadcrumb, title and summary with the app's own link
-// (Open app, Download APK), the architecture line and diagram (systems),
+// (Open live demo, Open app, Download APK), the architecture line and diagram (systems),
 // the demo video, screenshot or command list, then the body as a reading
 // column beside a sticky margin ("On this page", stack, code), and the
 // previous and next project of the same kind.
@@ -72,7 +72,7 @@ const imageAlt = `${p.title}, a ${one} by Pero Grubač. ${p.flow ? `Architecture
       <h1 id="case-h" class="page-title">{p.title}</h1>
       <p class="dek">{p.summary}</p>
       {
-        (p.links.live || p.links.apk) && (
+        (p.links.live || p.links.apk || p.links.demos.length > 0) && (
           <div class="primary">
             <ProjectLinks project={p} repos={false} />
           </div>

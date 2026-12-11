@@ -77,6 +77,29 @@ test.describe("home at 1440", () => {
     expect(await page.inputValue("#q"), "q=C%23 restores C#").toBe("C#");
   });
 
+  test("Incident Alert's live demo, and only there", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const feature = page.locator("#incident-alert");
+    const demos = feature.locator('.links a:has-text("Open live demo")');
+    await expect(demos).toHaveCount(2);
+    expect(await demos.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
+      ["https://pero-grubac.github.io/IncidentAlertFrontend/", "_blank"],
+      ["https://pero-grubac.github.io/IncidentAlertFrontend-Mangement/", "_blank"],
+    ]);
+    await expect(feature.getByRole("link", { name: "Open live demo of Incident Alert : Public app", exact: true })).toHaveCount(1);
+    await expect(feature.locator(".demo-note")).toHaveText("The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.");
+    // right after Read the case study, before the source links
+    expect(await feature.locator(".links a").evaluateAll((as) => as.map((a) => a.textContent!.replace(/\s+/g, " ").trim().split(":")[0]))).toEqual([
+      "Read the case study",
+      "Open live demo of Incident Alert",
+      "Open live demo of Incident Alert",
+      "Source code for Incident Alert",
+      "Source code for Incident Alert",
+      "Source code for Incident Alert",
+    ]);
+    await expect(page.locator('#systems .feature:not(#incident-alert) :text("Open live demo")'), "the other systems have none").toHaveCount(0);
+  });
+
   test("#p-<slug> opens that entry", async ({ page }) => {
     await page.goto("/#projects?kind=desktop", { waitUntil: "networkidle" });
     await page.goto("/#p-repohealth", { waitUntil: "networkidle" });

@@ -1,7 +1,8 @@
 ---
-// A project's actions, in the same order everywhere: case study, open app,
-// APK, then one Source link per repo or a "Private repo" label. The
-// visible text stays short; the accessible name says which project.
+// A project's actions, in the same order everywhere: case study, live demos,
+// open app, APK, then one Source link per repo or a "Private repo" label,
+// and the demo's note under them. The visible text stays short; the
+// accessible name says which project.
 import type { Project } from "../lib/projects";
 
 interface Props {
@@ -27,6 +28,15 @@ const { project: p, caseStudy = false, short = false, actions = true, repos = tr
         <span aria-hidden="true"> →</span>
       </a>
     )
+  }
+  {
+    actions &&
+      p.links.demos.map((demo) => (
+        <a class="lnk" href={demo.url} target="_blank" rel="noopener">
+          Open live demo<span class="sr-only"> of {p.title}</span>: {demo.label}
+          <span aria-hidden="true"> ↗</span>
+        </a>
+      ))
   }
   {
     actions && p.links.live && (
@@ -56,6 +66,7 @@ const { project: p, caseStudy = false, short = false, actions = true, repos = tr
   }
   {repos && p.links.privateRepo && <span class="private">Private repo</span>}
 </div>
+{actions && p.links.demos.length > 0 && p.links.demoNote && <p class="demo-note">{p.links.demoNote}</p>}
 
 <style>
   .links {
@@ -63,6 +74,12 @@ const { project: p, caseStudy = false, short = false, actions = true, repos = tr
     flex-wrap: wrap;
     gap: 10px 22px;
     font: 600 0.95rem var(--sans);
+  }
+
+  .demo-note {
+    margin: 10px 0 0;
+    font: 400 0.85rem/1.45 var(--sans);
+    color: var(--muted);
   }
 
   .private {

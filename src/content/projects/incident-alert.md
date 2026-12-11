@@ -11,6 +11,12 @@ flow: "React apps → ASP.NET services ⇄ RabbitMQ + PostgreSQL"
 highlights: []
 stack: ["ASP.NET", "C#", "React", "RabbitMQ", "MassTransit", "PostgreSQL", "ML.NET", "Leaflet", "Docker", "Microservices", "JWT", "REST APIs"]
 links:
+  demos:
+    - label: "Public app"
+      url: "https://pero-grubac.github.io/IncidentAlertFrontend/"
+    - label: "Moderation app"
+      url: "https://pero-grubac.github.io/IncidentAlertFrontend-Mangement/"
+  demoNote: "The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute."
   repos:
     - label: "Backend"
       url: "https://github.com/pero-grubac/IncidentAlert"
@@ -30,6 +36,8 @@ caseStudy: true
 Incident Alert lets citizens report what is happening around them, such as a fire, a flood, a traffic problem or a crime, at a place on the map and with photos. Nothing they send goes public straight away. Every report waits in a moderation queue, and only when a moderator approves it does it appear on the public map, count in the statistics and get grouped with similar reports.
 
 Each audience has its own React app. Citizens use the public app without an account: they browse approved incidents by period and category, open a place to see everything reported there, and report something new. Moderators and administrators sign in to the moderation app, where they review the queue on a map, approve, reject or delete reports, manage the categories, and look at statistics, a hot-spot map and groups of similar reports. Both apps are in Serbian and English, with a light and a dark theme.
+
+Both apps have a live demo: the [public app](https://pero-grubac.github.io/IncidentAlertFrontend/), and the [moderation app](https://pero-grubac.github.io/IncidentAlertFrontend-Mangement/) with a one-click demo sign-in. The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.
 
 ## Architecture
 
