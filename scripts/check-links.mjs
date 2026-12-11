@@ -21,9 +21,11 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".md"))) {
   const p = frontmatter(file);
   const add = (what, url) => links.push({ order: p.order, project: p.slug, what, url });
   if (p.links?.live) add("live", p.links.live);
-  for (const d of p.links?.demos ?? []) add(`demo: ${d.label}`, d.url);
+  for (const d of p.links?.demos ?? []) add(d.label ? `demo: ${d.label}` : "demo", d.url);
   for (const r of p.links?.repos ?? []) add(`repo: ${r.label}`, r.url);
   if (p.links?.apk) add("apk", p.links.apk);
+  // On a free host that sleeps: the three tries below give it about a minute to wake
+  if (p.links?.apiDocs) add("api docs", p.links.apiDocs);
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

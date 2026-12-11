@@ -75,6 +75,10 @@ export default defineConfig({
   trailingSlash: "always",
   // The CSS is small; in the page it costs no extra round trip before the first paint
   build: { inlineStylesheets: "always" },
+  // Old case-study URLs: a page that redirects, so links to them keep working
+  redirects: {
+    "/projects/bookstore-api/": "/projects/bookstore/",
+  },
   vite: { plugins: [subsetFonts()] },
   integrations: [
     reservedPaths(),

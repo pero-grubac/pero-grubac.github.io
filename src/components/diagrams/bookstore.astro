@@ -1,0 +1,40 @@
+---
+// Bookstore, from the bookstore-demo-api README and DEPLOY.md (the live
+// demo's hosting) and the bookstore-demo-web README (its architecture):
+// the web app on GitHub Pages calls the API on Render with a Bearer token;
+// the API and the Celery worker share one container; Redis is Render Key
+// Value (cache and Celery queue); PostgreSQL is Neon, where the worker
+// records each e-mail in sent_emails; a scheduled workflow resets the data.
+import Diagram from "../diagram/Diagram.astro";
+import Node from "../diagram/Node.astro";
+import Edge from "../diagram/Edge.astro";
+import Group from "../diagram/Group.astro";
+import Actor from "../diagram/Actor.astro";
+---
+
+<Diagram
+  width={1040}
+  height={520}
+  label="Architecture of Bookstore"
+  caption="The bookshop is a static React site on GitHub Pages. The browser calls the FastAPI service on Render directly, with a Bearer token, and CORS lets in only the Pages origin. The API and the Celery worker run in one container. Solid lines are requests, the dashed line goes through the Redis queue: an order is committed first, then its e-mail task is queued, and the worker records the e-mail in sent_emails instead of sending it. A scheduled GitHub Actions workflow reloads the demo data every 6 hours."
+>
+  <Group x={420} y={40} w={300} h={370} name="Render · one container" />
+  <Group x={770} y={130} w={250} h={280} name="PostgreSQL · Neon" />
+
+  <Edge points={[[100, 214], [140, 214], [140, 108], [170, 108]]} label="loads the site" at={[148, 160]} anchor="start" />
+  <Edge points={[[110, 240], [450, 240]]} label="fetch + Bearer token (CORS)" at={[290, 232]} />
+  <Edge points={[[570, 210], [570, 138]]} both label="cache, queue the task" at={[578, 178]} anchor="start" />
+  <Edge points={[[690, 107], [705, 107], [705, 334], [690, 334]]} kind="message" label="task" at={[711, 292]} anchor="start" />
+  <Edge points={[[690, 226], [800, 226]]} label="SQLAlchemy" at={[745, 218]} />
+  <Edge points={[[690, 356], [800, 356]]} label="record the e-mail" at={[745, 348]} />
+  <Edge points={[[895, 450], [895, 410]]} kind="side" label="reset every 6 h" at={[903, 436]} anchor="start" />
+
+  <Actor x={65} y={230} name="Visitor" note="browser" />
+  <Node x={170} y={80} w={190} name="Bookshop" note="React · GitHub Pages" />
+  <Node x={450} y={76} w={240} h={62} kind="store" name="Redis" note="Key Value · cache + task queue" />
+  <Node x={450} y={210} w={240} name="FastAPI" note="REST API · Swagger UI at /docs" />
+  <Node x={450} y={320} w={240} name="Celery worker" note="same image as the API" />
+  <Node x={800} y={196} w={200} h={62} kind="store" name="PostgreSQL" note="books · orders · customers" />
+  <Node x={800} y={326} w={200} h={62} kind="store" name="sent_emails" note="the e-mails the worker records" />
+  <Node x={795} y={450} w={200} kind="external" name="GitHub Actions" note="demo data reset" />
+</Diagram>

@@ -2,9 +2,9 @@
 // The command palette, on every page: ⌘K / Ctrl K
 // or the masthead's Search pill opens it. It lists the sections and
 // pages, every project (its case study, or its entry in the index when it
-// has none), "Open {title} app ↗" for every live app and "Open {title} live
-// demo: {app} ↗" for a system's demo, the ↗ saying that it opens in a new
-// tab, and "Copy email". One theme, so
+// has none), "Open {title} app ↗" for every live app, "Open {title} live
+// demo: {app} ↗" for a system's demo and "Open {title} Swagger UI ↗" for its
+// API docs, the ↗ saying that it opens in a new tab, and "Copy email". One theme, so
 // no "Toggle theme". Each row is a real link where it can be, so a middle
 // click or "Open in new tab" works too. Behaviour: scripts/palette.ts.
 import { getProjects, KIND_NOUNS } from "../lib/projects";
@@ -36,15 +36,20 @@ const rows: Row[] = [
       ? { label: p.title, hint: `${kind} · case study`, href: `/projects/${p.slug}/`, keywords: p.stack.join(" ") }
       : { label: p.title, hint: `${kind} · details`, href: `/#p-${p.slug}`, keywords: p.stack.join(" ") };
     const app: Row[] = p.links.live ? [{ label: `Open ${p.title} app`, hint: kind, href: p.links.live, external: true }] : [];
-    // A system's live demo, one row per app; free hosting can take a minute to wake
+    // A system's live demo, one row per app, and its Swagger UI; free hosting
+    // can take a minute to wake
+    const slow = p.links.demoNote ? " · slow first load" : "";
     const demos: Row[] = p.links.demos.map((d) => ({
-      label: `Open ${p.title} live demo: ${d.label}`,
-      hint: p.links.demoNote ? "live demo · slow first load" : "live demo",
+      label: `Open ${p.title} live demo${d.label ? `: ${d.label}` : ""}`,
+      hint: `live demo${slow}`,
       href: d.url,
       external: true,
       keywords: "demo live",
     }));
-    return [own, ...demos, ...app];
+    const docs: Row[] = p.links.apiDocs
+      ? [{ label: `Open ${p.title} Swagger UI`, hint: `API docs${slow}`, href: p.links.apiDocs, external: true, keywords: "swagger api docs openapi" }]
+      : [];
+    return [own, ...demos, ...docs, ...app];
   }),
   { label: "Copy email", hint: site.email, copy: site.email },
 ];

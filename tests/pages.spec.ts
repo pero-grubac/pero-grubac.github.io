@@ -57,6 +57,26 @@ test.describe("/apps/ at 1440", () => {
 test.describe("case studies at 1440", () => {
   test.use(desktop);
 
+  test("a system: Bookstore, its live demo and Swagger UI", async ({ page }) => {
+    await page.goto("/projects/bookstore/", { waitUntil: "networkidle" });
+    expect(await page.$$eval(".crumbs li", (lis) => lis.map((l) => l.textContent!.trim()).join(" / "))).toBe("Home / Systems / Bookstore");
+    await expect(page.locator(".flow")).toContainText("React → FastAPI ⇄ Redis + Celery + PostgreSQL");
+    await expect(page.locator(".architecture svg")).toHaveAttribute("aria-label", "Architecture of Bookstore");
+    await expect(page.locator(".media")).toHaveCount(1);
+    const links = page.locator(".primary a");
+    expect(await links.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
+      ["https://pero-grubac.github.io/bookstore-demo-web/", "_blank"],
+      ["https://bookstore-demo-api.onrender.com/docs", "_blank"],
+    ]);
+    await expect(page.getByRole("link", { name: "Open live demo of Bookstore", exact: true })).toHaveCount(1);
+    await expect(page.getByRole("link", { name: "Swagger UI of Bookstore", exact: true })).toHaveCount(1);
+    await expect(page.locator(".primary .demo-note")).toHaveText("The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.");
+    await expect(page.getByRole("link", { name: "Source code for Bookstore : API" })).toHaveCount(1);
+    await expect(page.getByRole("link", { name: "Source code for Bookstore : Web" })).toHaveCount(1);
+    const h2s = await page.$$eval(".body h2", (hs) => hs.map((h) => h.textContent).join(" | "));
+    expect(h2s).toBe("What it does | Architecture | Decisions and why | Security | Testing and deployment");
+  });
+
   test("a system: Incident Alert", async ({ page, videos }) => {
     await page.goto("/projects/incident-alert/", { waitUntil: "networkidle" });
     expect(await overflow(page)).toBeLessThanOrEqual(0);
@@ -109,8 +129,11 @@ test.describe("case studies at 1440", () => {
   test("the pager of the systems, and the keyboard", async ({ page }) => {
     test.slow();
     await page.goto("/projects/online-library-system/", { waitUntil: "networkidle" });
-    await expect(page.locator(".pager .next"), "the last system has no Next").toHaveCount(0);
+    await expect(page.locator(".pager .next")).toHaveAttribute("href", "/projects/bookstore/");
     await expect(page.locator(".pager .prev")).toHaveAttribute("href", "/projects/chat-room/");
+    await page.goto("/projects/bookstore/", { waitUntil: "networkidle" });
+    await expect(page.locator(".pager .next"), "the last system has no Next").toHaveCount(0);
+    await expect(page.locator(".pager .prev")).toHaveAttribute("href", "/projects/online-library-system/");
     await page.goto("/projects/chat-room/", { waitUntil: "networkidle" });
     await expect(page.locator(".pager .prev")).toHaveAttribute("href", "/projects/e-mobility-hub/");
     await expect(page.locator(".pager .next")).toHaveAttribute("href", "/projects/online-library-system/");
@@ -153,13 +176,13 @@ test.describe("case studies at 1440", () => {
     await expect(page.locator(".primary")).toHaveCount(0);
     expect(await pager(page)).toBe("next:/projects/secure-repository/:Next tool →");
     await page.goto("/projects/minimal-blog/", { waitUntil: "networkidle" });
-    expect(await pager(page), "the second web project, after Bookstore API").toBe("prev:/projects/bookstore-api/:← Previous web project");
+    await expect(page.locator(".pager"), "the only web project has no prev/next").toHaveCount(0);
     await expect(page.locator(".margin a[href*='github.com']")).toHaveCount(1);
   });
 
   test("every case study is linked from home and /apps/", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    expect(await page.$$eval(".panel a[href^='/projects/']", (as) => as.length), "every index entry has a case study").toBe(27);
+    expect(await page.$$eval(".panel a[href^='/projects/']", (as) => as.length), "every index entry has a case study").toBe(26);
     await page.goto("/apps/", { waitUntil: "networkidle" });
     expect(await page.$$eval(".gallery a[href^='/projects/']", (as) => as.length), "every /apps/ card has a case study").toBe(13);
   });

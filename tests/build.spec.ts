@@ -9,7 +9,9 @@ import sharp from "sharp";
 import { OTHER_REPOS, SITE } from "../src/lib/other-repos.mjs";
 
 const dist = join(process.cwd(), "dist");
-const SYSTEMS = ["incident-alert", "e-mobility-hub", "chat-room", "online-library-system"];
+const SYSTEMS = ["incident-alert", "e-mobility-hub", "chat-room", "online-library-system", "bookstore"];
+/** Old URLs that astro.config.mjs redirects, and where to */
+const REDIRECTS: Record<string, string> = { "/projects/bookstore-api/": "/projects/bookstore/" };
 const DIAGRAMS = readdirSync("src/components/diagrams").map((f) => f.replace(/\.astro$/, ""));
 
 const htmlFiles = (dir: string): string[] =>
@@ -29,9 +31,11 @@ interface Page {
 
 const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
-const pages: Page[] = htmlFiles(dist).map((file) => {
+const pathOf = (file: string) => "/" + relative(dist, file).replace(/\\/g, "/").replace(/index\.html$/, "");
+// The redirect pages are Astro's own, not the site's: they have a test of their own
+const pages: Page[] = htmlFiles(dist).filter((file) => !(pathOf(file) in REDIRECTS)).map((file) => {
   const html = readFileSync(file, "utf8");
-  const path = "/" + relative(dist, file).replace(/\\/g, "/").replace(/index\.html$/, "");
+  const path = pathOf(file);
   const head = html.slice(0, html.indexOf("</head>"));
   const meta = (key: string) => {
     const m = head.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`));
@@ -49,6 +53,17 @@ test("34 pages: home, /apps/, the 404 and 31 case studies", () => {
   expect(pages.map((p) => p.path).sort()).toEqual(expect.arrayContaining(["/", "/apps/", "/404.html"]));
   expect(pages).toHaveLength(34);
   expect(studies).toHaveLength(31);
+});
+
+test("old case-study URLs redirect to the new page, and stay out of search", () => {
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    const html = readFileSync(join(dist, from, "index.html"), "utf8");
+    expect(html, from).toContain(`<meta http-equiv="refresh" content="0;url=${to}">`);
+    expect(html, from).toContain('<meta name="robots" content="noindex">');
+    expect(html, from).toContain(`<link rel="canonical" href="${SITE}${to}">`);
+    expect(pages.some((p) => p.path === to), `${to} exists`).toBe(true);
+    expect(readFileSync(join(dist, "sitemap-0.xml"), "utf8"), "not in the sitemap").not.toContain(SITE + from);
+  }
 });
 
 test("every internal link resolves to a file in dist/", () => {
@@ -85,7 +100,7 @@ test("demo videos: an AV1 WebM first, the H.264 MP4 second, both in dist/", () =
       expect(sources[0]!.src.replace(/\.webm$/, ".mp4"), `${p.path}: the same video`).toBe(sources[1]!.src);
       for (const s of sources) expect(existsSync(join(dist, s.src)), `${p.path}: ${s.src}`).toBe(true);
     }
-  expect(figures, "the four systems on home and on their case studies").toBe(8);
+  expect(figures, "the five systems on home and on their case studies").toBe(10);
 });
 
 test("one h1 per page", () => {
