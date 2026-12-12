@@ -1,7 +1,10 @@
 ---
 // Not found. GitHub Pages serves this file for any
 // missing path, at that path, so every URL on it is root-relative.
+// Below an old path that moved (REDIRECT_ONLY), it sends the visitor on to
+// the same rest of the path on the new host, before the page shows.
 import Base from "../layouts/Base.astro";
+import { REDIRECT_ONLY } from "../lib/other-repos.mjs";
 ---
 
 <Base
@@ -9,6 +12,12 @@ import Base from "../layouts/Base.astro";
   description="This page doesn't exist on Pero Grubač's portfolio. Check the address for a typo, or go back to the home page or to the browser apps you can open."
   noindex
 >
+  <script is:inline slot="head" define:vars={{ moved: REDIRECT_ONLY }}>
+    // /IncidentAlertFrontend/location/x?a#b → https://<new host>/location/x?a#b
+    const [, first, rest] = location.pathname.match(/^\/([^/]+)(\/.*)?$/) ?? [];
+    const old = first && Object.keys(moved).find((name) => name.toLowerCase() === first.toLowerCase());
+    if (old) location.replace(moved[old] + (rest ?? "/") + location.search + location.hash);
+  </script>
   <section class="wrap lost" aria-labelledby="lost-h">
     <h1 id="lost-h">This page doesn't exist.</h1>
     <p class="line">Check the address for a typo, or start again from one of these pages.</p>

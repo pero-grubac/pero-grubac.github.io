@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Incident Alert · Moderation has moved</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://incident-alert-admin.onrender.com/" />
+    <!-- Redirect-only (REDIRECT_ONLY in src/lib/other-repos.mjs): keeps the rest of the path, the query and the hash.
+         Deeper paths reach the 404 page, which does the same. -->
+    <script>
+      var rest = location.pathname.replace(/^\/[^/]+/, "").replace(/\/index\.html$/, "/") || "/";
+      location.replace("https://incident-alert-admin.onrender.com" + rest + location.search + location.hash);
+    </script>
+    <meta http-equiv="refresh" content="0;url=https://incident-alert-admin.onrender.com/" />
+  </head>
+  <body>
+    <p>Moved to <a href="https://incident-alert-admin.onrender.com/">incident-alert-admin.onrender.com</a>.</p>
+  </body>
+</html>

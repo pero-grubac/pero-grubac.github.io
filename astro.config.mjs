@@ -4,7 +4,7 @@ import { readdir } from "node:fs/promises";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { subsetFonts } from "./src/integrations/subset-fonts.mjs";
-import { OTHER_REPOS, SITE } from "./src/lib/other-repos.mjs";
+import { OTHER_REPOS, REDIRECT_ONLY, SITE } from "./src/lib/other-repos.mjs";
 
 /**
  * GitHub Pages user site: other repos are served as project pages under the
@@ -13,20 +13,32 @@ import { OTHER_REPOS, SITE } from "./src/lib/other-repos.mjs";
  * when a page, or anything at the top of dist/ (public/ files included),
  * would take one of those paths. Compared without case, so not even a
  * look-alike path gets through.
+ * The old paths in REDIRECT_ONLY are this site's own again, but only for
+ * their redirect pages in public/: no page may use them, and their folders
+ * must keep the exact case of the old address.
  * @returns {import("astro").AstroIntegration}
  */
 function reservedPaths() {
   const reserved = new Set(OTHER_REPOS.map((name) => name.toLowerCase()));
+  const redirects = new Map(Object.keys(REDIRECT_ONLY).map((name) => [name.toLowerCase(), name]));
   return {
     name: "reserved-paths",
     hooks: {
       "astro:build:done": async ({ pages, dir }) => {
-        const top = [...pages.map((p) => p.pathname.split("/")[0] ?? ""), ...(await readdir(dir))];
+        const routes = pages.map((p) => p.pathname.split("/")[0] ?? "");
+        const files = await readdir(dir);
+        const top = [...routes, ...files];
         const taken = [...new Set(top.map((name) => name.replace(/\.html$/, "")))].filter((name) =>
           reserved.has(name.toLowerCase())
         );
         if (taken.length)
           throw new Error(`${taken.map((t) => `/${t}/`).join(", ")}: served by another repo on this domain`);
+        const misused = [
+          ...routes.filter((name) => redirects.has(name.toLowerCase())),
+          ...files.filter((name) => redirects.has(name.toLowerCase()) && redirects.get(name.toLowerCase()) !== name),
+        ];
+        if (misused.length)
+          throw new Error(`${misused.map((t) => `/${t}/`).join(", ")}: only the redirect page in public/ may use an old path (REDIRECT_ONLY)`);
       },
     },
   };

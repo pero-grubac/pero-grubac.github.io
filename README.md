@@ -103,7 +103,8 @@ pero-grubac.github.io/
 │   │   ├── diagram/           Shapes for architecture diagrams (Diagram, Node, Edge, Actor, Group)
 │   │   └── diagrams/          One architecture diagram per system, named after its slug
 │   ├── lib/                   Project helpers, the owner's facts, structured data (seo.ts), the other
-│   │                          repos' app paths (other-repos.mjs: the path guard and live links share it),
+│   │                          repos' app paths (other-repos.mjs: the path guard and live links share it,
+│   │                          and REDIRECT_ONLY, old paths this site redirects to where they moved),
 │   │                          and the build-time typesetter for social images and favicons (glyphs, og, icons)
 │   ├── integrations/          subset-fonts.mjs: cuts the font files down to what the site uses (build only)
 │   ├── scripts/               Browser scripts: the projects index, the palette, copy, the toast
@@ -292,7 +293,8 @@ To test with that one locally too: `npx playwright install chromium`, then
 | `tests/pages.spec.ts` | `/apps/`, the case studies (breadcrumb, pager, margin, diagram) and the 404, the same ways |
 | `tests/palette.spec.ts` | The command palette: shortcut, Esc, backdrop, ↑ ↓ Enter, fuzzy matching, every kind of row |
 | `tests/a11y.spec.ts` | axe (WCAG 2.1 A and AA) on every kind of page, with an entry open and with the palette open |
-| `tests/build.spec.ts` | `dist/` without a browser: internal links, titles and descriptions, canonical, Open Graph, JSON-LD, sitemap, robots.txt, icons, social images, demo video sources, font subsets |
+| `tests/build.spec.ts` | `dist/` without a browser: internal links, titles and descriptions, canonical, Open Graph, JSON-LD, sitemap, robots.txt, icons, social images, demo video sources, font subsets, the redirect pages of moved apps |
+| `tests/redirects.spec.ts` | Old addresses of moved apps (`REDIRECT_ONLY`): the root, the query and hash, and deep links through the 404 page reach the new host; other missing pages stay on the 404. The new hosts are answered locally |
 
 `npm run lighthouse` runs Lighthouse CI (fetched with `npx`) on mobile
 for home, `/apps/` and a case study. It fails below performance 95 or
