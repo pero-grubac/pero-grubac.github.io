@@ -22,9 +22,6 @@ export const OTHER_REPOS = [
   "yamb-table",
   "brick-breaker",
   "Monte-Carlo-based-Pi-Calculator-py",
-  // Incident Alert's old demo apps (see UNLINKED_REPOS)
-  "IncidentAlertFrontend",
-  "IncidentAlertFrontend-Mangement",
   // Bookstore's live demo
   "bookstore-demo-web",
   // eMobilityHub's live demo launcher
@@ -32,9 +29,25 @@ export const OTHER_REPOS = [
 ];
 
 /**
- * Paths in OTHER_REPOS that stay reserved but that the site no longer links:
- * Incident Alert's demo moved to Render, and the old apps still run here
- * until they become redirect pages. The build test expects every other
- * path in OTHER_REPOS to be linked, and these not to be.
+ * Paths in OTHER_REPOS that stay reserved but that the site no longer links.
+ * The build test expects every other path in OTHER_REPOS to be linked, and
+ * these not to be. None at the moment.
+ * @type {string[]}
  */
-export const UNLINKED_REPOS = ["IncidentAlertFrontend", "IncidentAlertFrontend-Mangement"];
+export const UNLINKED_REPOS = [];
+
+/**
+ * Old paths of repos that no longer serve a site on this domain, and where
+ * they moved. This site answers them itself, so links to the old addresses
+ * keep working: public/<path>/index.html redirects the path itself, and the
+ * 404 page redirects anything below it to the same rest of the path on the
+ * new host, with the query and the hash. Not linked, not in the sitemap, and
+ * kept out of search. reservedPaths() in astro.config.mjs accepts these
+ * folders in dist/, but no page of the site may use them.
+ * @type {Record<string, string>}
+ */
+export const REDIRECT_ONLY = {
+  // Incident Alert's live demo moved to Render static sites
+  IncidentAlertFrontend: "https://incident-alert-web.onrender.com",
+  "IncidentAlertFrontend-Mangement": "https://incident-alert-admin.onrender.com",
+};

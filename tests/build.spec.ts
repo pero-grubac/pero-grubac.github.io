@@ -6,7 +6,7 @@ import { join, relative } from "node:path";
 import { test, expect } from "@playwright/test";
 import * as fontkit from "fontkit";
 import sharp from "sharp";
-import { OTHER_REPOS, SITE, UNLINKED_REPOS } from "../src/lib/other-repos.mjs";
+import { OTHER_REPOS, REDIRECT_ONLY, SITE, UNLINKED_REPOS } from "../src/lib/other-repos.mjs";
 
 const dist = join(process.cwd(), "dist");
 const SYSTEMS = ["incident-alert", "e-mobility-hub", "chat-room", "online-library-system", "bookstore"];
@@ -32,8 +32,11 @@ interface Page {
 const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
 const pathOf = (file: string) => "/" + relative(dist, file).replace(/\\/g, "/").replace(/index\.html$/, "");
-// The redirect pages are Astro's own, not the site's: they have a test of their own
-const pages: Page[] = htmlFiles(dist).filter((file) => !(pathOf(file) in REDIRECTS)).map((file) => {
+/** Old paths of other repos that this site answers with a redirect page (public/<path>/index.html) */
+const MOVED = Object.entries(REDIRECT_ONLY);
+const isMoved = (path: string) => MOVED.some(([old]) => path.startsWith(`/${old}/`));
+// The redirect pages are not the site's own pages: they have tests of their own
+const pages: Page[] = htmlFiles(dist).filter((file) => !(pathOf(file) in REDIRECTS) && !isMoved(pathOf(file))).map((file) => {
   const html = readFileSync(file, "utf8");
   const path = pathOf(file);
   const head = html.slice(0, html.indexOf("</head>"));
@@ -63,6 +66,30 @@ test("old case-study URLs redirect to the new page, and stay out of search", () 
     expect(html, from).toContain(`<link rel="canonical" href="${SITE}${to}">`);
     expect(pages.some((p) => p.path === to), `${to} exists`).toBe(true);
     expect(readFileSync(join(dist, "sitemap-0.xml"), "utf8"), "not in the sitemap").not.toContain(SITE + from);
+  }
+});
+
+test("old addresses of moved apps: a redirect page each, kept out of search and of the sitemap", () => {
+  const sitemap = readFileSync(join(dist, "sitemap-0.xml"), "utf8");
+  const notFound = readFileSync(join(dist, "404.html"), "utf8");
+  expect(MOVED.length).toBeGreaterThan(0);
+  for (const [old, to] of MOVED) {
+    expect(to, old).toMatch(/^https:\/\/[a-z0-9.-]+$/);
+    expect(OTHER_REPOS.map((r) => r.toLowerCase()), `${old} is no longer another repo's path`).not.toContain(old.toLowerCase());
+    expect(htmlFiles(join(dist, old)).map((f) => relative(dist, f).replace(/\\/g, "/")), `${old}: only its redirect page`).toEqual([`${old}/index.html`]);
+    const html = readFileSync(join(dist, old, "index.html"), "utf8");
+    expect(html, old).toContain(`location.replace("${to}" + rest + location.search + location.hash)`);
+    expect(html, old).toContain(`<meta http-equiv="refresh" content="0;url=${to}/" />`);
+    expect(html, old).toContain('<meta name="robots" content="noindex" />');
+    expect(html, old).toContain(`<link rel="canonical" href="${to}/" />`);
+    expect(html, old).toContain(`Moved to <a href="${to}/">`);
+    // the script runs before the meta refresh, which would drop the path, the query and the hash
+    expect(html.indexOf("location.replace("), old).toBeLessThan(html.indexOf('http-equiv="refresh"'));
+    expect(sitemap, `${old}: not in the sitemap`).not.toContain(`${SITE}/${old}/`);
+    expect(notFound, `${old}: the 404 page redirects below it`).toContain(JSON.stringify(old));
+    expect(notFound, `${old}: to its new host`).toContain(JSON.stringify(to));
+    for (const p of pages)
+      expect(p.html.includes(`href="${SITE}/${old}/`) || p.html.includes(`href="/${old}/`), `${p.path}: never links ${old}`).toBe(false);
   }
 });
 
