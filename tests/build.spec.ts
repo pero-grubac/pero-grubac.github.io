@@ -85,6 +85,14 @@ test("eMobilityHub's private repo is never linked, only its public showcase repo
   expect(code.codeRepository).toBe("https://github.com/pero-grubac/e-Mobility-Hub");
 });
 
+test("Bookstore's private repos are never linked, only its public showcase repo", () => {
+  const old = /github\.com\/pero-grubac\/(bookstore-demo-api-src|bookstore-demo-web)\b/i;
+  for (const p of pages) expect(p.html.match(old)?.[0], `${p.path}: links a private repo`).toBeUndefined();
+  const study = studies.find((p) => p.path === "/projects/bookstore/")!;
+  const code = things(study).find((t) => t["@type"] === "SoftwareSourceCode")!;
+  expect(code.codeRepository).toBe("https://github.com/pero-grubac/bookstore-demo-api");
+});
+
 test("old addresses of moved apps: a redirect page each, kept out of search and of the sitemap", () => {
   const sitemap = readFileSync(join(dist, "sitemap-0.xml"), "utf8");
   const notFound = readFileSync(join(dist, "404.html"), "utf8");

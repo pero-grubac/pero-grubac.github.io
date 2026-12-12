@@ -83,14 +83,18 @@ test.describe("case studies at 1440", () => {
     await expect(page.locator(".media")).toHaveCount(1);
     const links = page.locator(".primary a");
     expect(await links.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
-      ["https://pero-grubac.github.io/bookstore-demo-web/", "_blank"],
+      ["https://bookstore-web-43ha.onrender.com", "_blank"],
       ["https://bookstore-demo-api.onrender.com/docs", "_blank"],
     ]);
     await expect(page.getByRole("link", { name: "Open live demo of Bookstore", exact: true })).toHaveCount(1);
     await expect(page.getByRole("link", { name: "Swagger UI of Bookstore", exact: true })).toHaveCount(1);
     await expect(page.locator(".primary .demo-note")).toHaveText("The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.");
-    await expect(page.getByRole("link", { name: "Source code for Bookstore : API" })).toHaveCount(1);
-    await expect(page.getByRole("link", { name: "Source code for Bookstore : Web" })).toHaveCount(1);
+    // the code is private: "Code on request" and the public showcase repo, in the margin
+    const code = page.locator(".part:has(.label:text-is('Code')) a");
+    expect(await code.evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
+      ["Code on request for Bookstore", "/#contact", ""],
+      ["GitHub repo for Bookstore ↗", "https://github.com/pero-grubac/bookstore-demo-api", "_blank"],
+    ]);
     const h2s = await page.$$eval(".body h2", (hs) => hs.map((h) => h.textContent).join(" | "));
     expect(h2s).toBe("What it does | Architecture | Decisions and why | Security | Testing and deployment");
   });

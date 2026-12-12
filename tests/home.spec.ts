@@ -103,17 +103,20 @@ test.describe("home at 1440", () => {
     ]);
     await expect(feature.getByRole("link", { name: "Code on request for Incident Alert", exact: true })).toHaveCount(1);
     await expect(feature.getByRole("link", { name: "GitHub repo for Incident Alert", exact: true })).toHaveCount(1);
-    // Bookstore: one demo, so no app label, and its Swagger UI
+    // Bookstore: one demo on its Render static site, so no app label, and its
+    // Swagger UI; the code is private, so "Code on request" and the public showcase repo
     const bookstore = page.locator("#bookstore");
     expect(await bookstore.locator(".links a").evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
       ["Read the case study: Bookstore →", "/projects/bookstore/", ""],
-      ["Open live demo of Bookstore ↗", "https://pero-grubac.github.io/bookstore-demo-web/", "_blank"],
+      ["Open live demo of Bookstore ↗", "https://bookstore-web-43ha.onrender.com", "_blank"],
       ["Swagger UI of Bookstore ↗", "https://bookstore-demo-api.onrender.com/docs", "_blank"],
-      ["Source code for Bookstore: API ↗", "https://github.com/pero-grubac/bookstore-demo-api", "_blank"],
-      ["Source code for Bookstore: Web ↗", "https://github.com/pero-grubac/bookstore-demo-web", "_blank"],
+      ["Code on request for Bookstore", "/#contact", ""],
+      ["GitHub repo for Bookstore ↗", "https://github.com/pero-grubac/bookstore-demo-api", "_blank"],
     ]);
     await expect(bookstore.getByRole("link", { name: "Open live demo of Bookstore", exact: true })).toHaveCount(1);
     await expect(bookstore.getByRole("link", { name: "Swagger UI of Bookstore", exact: true })).toHaveCount(1);
+    await expect(bookstore.getByRole("link", { name: "Code on request for Bookstore", exact: true })).toHaveCount(1);
+    await expect(bookstore.getByRole("link", { name: "GitHub repo for Bookstore", exact: true })).toHaveCount(1);
     await expect(bookstore.locator(".demo-note")).toHaveText("The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.");
     // eMobilityHub: only its launcher, which wakes the services and lists the accounts;
     // the code is private, so "Code on request" and the public showcase repo

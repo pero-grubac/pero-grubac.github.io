@@ -22,8 +22,6 @@ export const OTHER_REPOS = [
   "yamb-table",
   "brick-breaker",
   "Monte-Carlo-based-Pi-Calculator-py",
-  // Bookstore's live demo
-  "bookstore-demo-web",
 ];
 
 /**
@@ -50,4 +48,6 @@ export const REDIRECT_ONLY = {
   "IncidentAlertFrontend-Mangement": "https://incident-alert-admin.onrender.com",
   // eMobilityHub's live demo launcher moved to a Render static site
   "e-Mobility-Hub": "https://emh-launcher.onrender.com",
+  // Bookstore's live demo moved to a Render static site
+  "bookstore-demo-web": "https://bookstore-web-43ha.onrender.com",
 };
