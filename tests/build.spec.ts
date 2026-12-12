@@ -69,6 +69,14 @@ test("old case-study URLs redirect to the new page, and stay out of search", () 
   }
 });
 
+test("Incident Alert's private repos are never linked, only its public showcase repo", () => {
+  const old = /github\.com\/pero-grubac\/(IncidentAlertFrontend|IncidentAlertFrontend-Mangement|IncidentAlert-src)\b/i;
+  for (const p of pages) expect(p.html.match(old)?.[0], `${p.path}: links a private repo`).toBeUndefined();
+  const study = studies.find((p) => p.path === "/projects/incident-alert/")!;
+  const code = things(study).find((t) => t["@type"] === "SoftwareSourceCode")!;
+  expect(code.codeRepository).toBe("https://github.com/pero-grubac/IncidentAlert");
+});
+
 test("old addresses of moved apps: a redirect page each, kept out of search and of the sitemap", () => {
   const sitemap = readFileSync(join(dist, "sitemap-0.xml"), "utf8");
   const notFound = readFileSync(join(dist, "404.html"), "utf8");
