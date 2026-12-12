@@ -101,7 +101,7 @@ test.describe("case studies at 1440", () => {
     const code = page.locator(".part:has(.label:text-is('Code')) a");
     expect(await code.evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
       ["Code on request for Incident Alert", "/#contact", ""],
-      ["Source code for Incident Alert ↗", "https://github.com/pero-grubac/IncidentAlert", "_blank"],
+      ["GitHub repo for Incident Alert ↗", "https://github.com/pero-grubac/IncidentAlert", "_blank"],
     ]);
     // the live demo at the top: both apps in a new tab, and the note under them
     const demos = page.locator(".primary a");

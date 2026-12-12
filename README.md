@@ -211,7 +211,7 @@ The case study, in Markdown (see below).
 | `flow` | Systems only: the architecture line, such as `React → Nginx → Spring Boot → MySQL`; no counts, each technology once |
 | `links.live` | Exactly for `live`: an absolute `https://` URL. An app from another repo on this domain must be listed in `src/lib/other-repos.mjs`, which also keeps this site off its path |
 | `links.repos` | `{ label, url }` under `github.com/pero-grubac/`: one repo is labelled `Source`, several by their part (`Backend`, `Frontend`). A private repo: `repos: []` and `privateRepo: true`, which shows "Private repo" and never links it |
-| `links.codeOnRequest` | Private code shown on request: `true` with one public showcase repo in `links.repos`. Adds "Code on request", a link to the contact section, before the showcase's Source link |
+| `links.codeOnRequest` | Private code shown on request: `true` with one public showcase repo in `links.repos`, labelled `GitHub` (shown as "GitHub ↗"). Adds "Code on request", a link to the contact section, before it |
 | `links.apk` | Mobile apps only: the latest release's download |
 | `links.demos` | Not for `live`: a system's live demo, `{ label?, url }` per app, shown as "Open live demo ↗" (with `: label` when there are several). On this domain, listed in `src/lib/other-repos.mjs` |
 | `links.apiDocs` | With `links.demos`: the demo's Swagger UI, shown as "Swagger UI ↗" |

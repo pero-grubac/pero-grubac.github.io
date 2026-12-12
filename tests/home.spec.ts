@@ -95,13 +95,14 @@ test.describe("home at 1440", () => {
       "Open live demo of Incident Alert",
       "Open live demo of Incident Alert",
       "Code on request for Incident Alert",
-      "Source code for Incident Alert ↗",
+      "GitHub repo for Incident Alert ↗",
     ]);
     expect(await feature.locator(".links a").evaluateAll((as) => as.slice(3).map((a) => [a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
       ["/#contact", ""],
       ["https://github.com/pero-grubac/IncidentAlert", "_blank"],
     ]);
     await expect(feature.getByRole("link", { name: "Code on request for Incident Alert", exact: true })).toHaveCount(1);
+    await expect(feature.getByRole("link", { name: "GitHub repo for Incident Alert", exact: true })).toHaveCount(1);
     // Bookstore: one demo, so no app label, and its Swagger UI
     const bookstore = page.locator("#bookstore");
     expect(await bookstore.locator(".links a").evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([

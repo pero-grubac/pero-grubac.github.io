@@ -1,8 +1,9 @@
 ---
 // A project's actions, in the same order everywhere: case study, live demos
-// and their Swagger UI, open app, APK, then "Code on request" when the code
-// is private but shown on request, one Source link per repo or a "Private
-// repo" label, and the demo's note under them. The visible text
+// and their Swagger UI, open app, APK, then "Code on request" and a GitHub
+// link to the showcase repo when the code is private but shown on request,
+// one Source link per repo or a "Private repo" label, and the demo's note
+// under them. The visible text
 // stays short; the accessible name says which project.
 import type { Project } from "../lib/projects";
 
@@ -75,7 +76,15 @@ const { project: p, caseStudy = false, short = false, actions = true, repos = tr
     repos &&
       p.links.repos.map((repo) => (
         <a class="lnk" href={repo.url} target="_blank" rel="noopener">
-          Source<span class="sr-only"> code for {p.title}</span>{repo.label !== "Source" && `: ${repo.label}`}
+          {repo.label === "GitHub" ? (
+            <Fragment>
+              GitHub<span class="sr-only"> repo for {p.title}</span>
+            </Fragment>
+          ) : (
+            <Fragment>
+              Source<span class="sr-only"> code for {p.title}</span>{repo.label !== "Source" && `: ${repo.label}`}
+            </Fragment>
+          )}
           <span aria-hidden="true"> ↗</span>
         </a>
       ))

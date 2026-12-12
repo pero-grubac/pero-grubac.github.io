@@ -18,7 +18,7 @@ links:
       url: "https://incident-alert-admin.onrender.com"
   demoNote: "The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute."
   repos:
-    - label: "Source"
+    - label: "GitHub"
       url: "https://github.com/pero-grubac/IncidentAlert"
   codeOnRequest: true
 image: "../../assets/incident_alert/demo.webp"
