@@ -22,7 +22,7 @@ export const OTHER_REPOS = [
   "yamb-table",
   "brick-breaker",
   "Monte-Carlo-based-Pi-Calculator-py",
-  // Incident Alert's live demo: the public app and the moderation app
+  // Incident Alert's old demo apps (see UNLINKED_REPOS)
   "IncidentAlertFrontend",
   "IncidentAlertFrontend-Mangement",
   // Bookstore's live demo
@@ -30,3 +30,11 @@ export const OTHER_REPOS = [
   // eMobilityHub's live demo launcher
   "e-Mobility-Hub",
 ];
+
+/**
+ * Paths in OTHER_REPOS that stay reserved but that the site no longer links:
+ * Incident Alert's demo moved to Render, and the old apps still run here
+ * until they become redirect pages. The build test expects every other
+ * path in OTHER_REPOS to be linked, and these not to be.
+ */
+export const UNLINKED_REPOS = ["IncidentAlertFrontend", "IncidentAlertFrontend-Mangement"];

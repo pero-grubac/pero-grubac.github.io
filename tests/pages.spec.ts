@@ -101,8 +101,8 @@ test.describe("case studies at 1440", () => {
     // the live demo at the top: both apps in a new tab, and the note under them
     const demos = page.locator(".primary a");
     await expect(demos).toHaveCount(2);
-    await expect(demos.nth(0)).toHaveAttribute("href", "https://pero-grubac.github.io/IncidentAlertFrontend/");
-    await expect(demos.nth(1)).toHaveAttribute("href", "https://pero-grubac.github.io/IncidentAlertFrontend-Mangement/");
+    await expect(demos.nth(0)).toHaveAttribute("href", "https://incident-alert-web.onrender.com");
+    await expect(demos.nth(1)).toHaveAttribute("href", "https://incident-alert-admin.onrender.com");
     await expect(demos.nth(0)).toHaveAttribute("target", "_blank");
     await expect(page.getByRole("link", { name: "Open live demo of Incident Alert : Moderation app", exact: true })).toHaveCount(1);
     await expect(page.locator(".primary .demo-note")).toHaveText("The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.");

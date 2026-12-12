@@ -13,9 +13,9 @@ stack: ["ASP.NET", "C#", "React", "RabbitMQ", "MassTransit", "PostgreSQL", "ML.N
 links:
   demos:
     - label: "Public app"
-      url: "https://pero-grubac.github.io/IncidentAlertFrontend/"
+      url: "https://incident-alert-web.onrender.com"
     - label: "Moderation app"
-      url: "https://pero-grubac.github.io/IncidentAlertFrontend-Mangement/"
+      url: "https://incident-alert-admin.onrender.com"
   demoNote: "The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute."
   repos:
     - label: "Backend"
@@ -37,7 +37,7 @@ Incident Alert lets citizens report what is happening around them, such as a fir
 
 Each audience has its own React app. Citizens use the public app without an account: they browse approved incidents by period and category, open a place to see everything reported there, and report something new. Moderators and administrators sign in to the moderation app, where they review the queue on a map, approve, reject or delete reports, manage the categories, and look at statistics, a hot-spot map and groups of similar reports. Both apps are in Serbian and English, with a light and a dark theme.
 
-Both apps have a live demo: the [public app](https://pero-grubac.github.io/IncidentAlertFrontend/), and the [moderation app](https://pero-grubac.github.io/IncidentAlertFrontend-Mangement/) with a one-click demo sign-in. The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.
+Both apps have a live demo: the [public app](https://incident-alert-web.onrender.com), and the [moderation app](https://incident-alert-admin.onrender.com) with a one-click demo sign-in. The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.
 
 ## Architecture
 
