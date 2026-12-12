@@ -6,7 +6,7 @@ import { join, relative } from "node:path";
 import { test, expect } from "@playwright/test";
 import * as fontkit from "fontkit";
 import sharp from "sharp";
-import { OTHER_REPOS, SITE } from "../src/lib/other-repos.mjs";
+import { OTHER_REPOS, SITE, UNLINKED_REPOS } from "../src/lib/other-repos.mjs";
 
 const dist = join(process.cwd(), "dist");
 const SYSTEMS = ["incident-alert", "e-mobility-hub", "chat-room", "online-library-system", "bookstore"];
@@ -86,8 +86,10 @@ test("the other repos' apps are linked at absolute URLs, so they open in dev too
     }
   }
   expect(relative, "no root-relative link to another repo").toEqual([]);
-  // every other repo on this domain is a live app the site links to (check:links checks they answer)
-  expect([...apps].sort()).toEqual([...OTHER_REPOS].sort());
+  // every other repo on this domain is an app the site links to (check:links checks they answer),
+  // except the ones that stay reserved without a link
+  expect([...apps].sort()).toEqual(OTHER_REPOS.filter((r) => !UNLINKED_REPOS.includes(r)).sort());
+  expect(UNLINKED_REPOS.every((r) => OTHER_REPOS.includes(r)), "an unlinked path is still reserved").toBe(true);
 });
 
 test("demo videos: an AV1 WebM first, the H.264 MP4 second, both in dist/", () => {

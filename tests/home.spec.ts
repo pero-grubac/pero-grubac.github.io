@@ -83,8 +83,8 @@ test.describe("home at 1440", () => {
     const demos = feature.locator('.links a:has-text("Open live demo")');
     await expect(demos).toHaveCount(2);
     expect(await demos.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
-      ["https://pero-grubac.github.io/IncidentAlertFrontend/", "_blank"],
-      ["https://pero-grubac.github.io/IncidentAlertFrontend-Mangement/", "_blank"],
+      ["https://incident-alert-web.onrender.com", "_blank"],
+      ["https://incident-alert-admin.onrender.com", "_blank"],
     ]);
     await expect(feature.getByRole("link", { name: "Open live demo of Incident Alert : Public app", exact: true })).toHaveCount(1);
     await expect(feature.locator(".demo-note")).toHaveText("The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.");

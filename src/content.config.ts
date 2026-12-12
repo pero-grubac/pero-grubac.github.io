@@ -67,7 +67,7 @@ const projects = defineCollection({
           apk: z.string().regex(GITHUB, "apk URL must be under github.com/pero-grubac/").optional(),
           privateRepo: z.boolean().optional(),
           // A system's live demo: one "Open live demo" link per app, e.g.
-          // { label: "Public app", url: "https://pero-grubac.github.io/IncidentAlertFrontend/" };
+          // { label: "Public app", url: "https://incident-alert-web.onrender.com" };
           // a single demo can leave the label out
           demos: z
             .array(
@@ -76,7 +76,7 @@ const projects = defineCollection({
                   label: text.optional(),
                   url: z
                     .string()
-                    .regex(LIVE, `links.demos: an absolute https URL, such as ${SITE}/IncidentAlertFrontend/`)
+                    .regex(LIVE, `links.demos: an absolute https URL, such as ${SITE}/bookstore-demo-web/`)
                     .refine(
                       (url) => !ON_SITE.test(url) || APP_PATHS.has(url),
                       "links.demos on this domain must be one of the other repos' apps (src/lib/other-repos.mjs)"
