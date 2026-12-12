@@ -67,6 +67,12 @@ test.describe("case studies at 1440", () => {
     );
     const service = 'a[href*="onrender.com"]:not([href="https://emh-launcher.onrender.com"])';
     await expect(page.locator(`main ${service}, article ${service}`), "never a service's Render address").toHaveCount(0);
+    // the code is private: "Code on request" and the public showcase repo, in the margin
+    const code = page.locator(".part:has(.label:text-is('Code')) a");
+    expect(await code.evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
+      ["Code on request for eMobilityHub", "/#contact", ""],
+      ["GitHub repo for eMobilityHub ↗", "https://github.com/pero-grubac/e-Mobility-Hub", "_blank"],
+    ]);
   });
 
   test("a system: Bookstore, its live demo and Swagger UI", async ({ page }) => {

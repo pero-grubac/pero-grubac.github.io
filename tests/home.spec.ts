@@ -115,13 +115,17 @@ test.describe("home at 1440", () => {
     await expect(bookstore.getByRole("link", { name: "Open live demo of Bookstore", exact: true })).toHaveCount(1);
     await expect(bookstore.getByRole("link", { name: "Swagger UI of Bookstore", exact: true })).toHaveCount(1);
     await expect(bookstore.locator(".demo-note")).toHaveText("The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.");
-    // eMobilityHub: only its launcher, which wakes the services and lists the accounts
+    // eMobilityHub: only its launcher, which wakes the services and lists the accounts;
+    // the code is private, so "Code on request" and the public showcase repo
     const hub = page.locator("#e-mobility-hub");
     expect(await hub.locator(".links a").evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
       ["Read the case study: eMobilityHub →", "/projects/e-mobility-hub/", ""],
       ["Open live demo of eMobilityHub ↗", "https://emh-launcher.onrender.com", "_blank"],
-      ["Source code for eMobilityHub ↗", "https://github.com/pero-grubac/e-Mobility-Hub", "_blank"],
+      ["Code on request for eMobilityHub", "/#contact", ""],
+      ["GitHub repo for eMobilityHub ↗", "https://github.com/pero-grubac/e-Mobility-Hub", "_blank"],
     ]);
+    await expect(hub.getByRole("link", { name: "Code on request for eMobilityHub", exact: true })).toHaveCount(1);
+    await expect(hub.getByRole("link", { name: "GitHub repo for eMobilityHub", exact: true })).toHaveCount(1);
     await expect(hub.locator(".demo-note")).toHaveText(
       "The demo runs on free hosting that sleeps when idle, so the first load can take up to two minutes while it wakes up. The launcher page lists the demo accounts for every role."
     );
