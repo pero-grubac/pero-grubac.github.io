@@ -18,12 +18,9 @@ links:
       url: "https://incident-alert-admin.onrender.com"
   demoNote: "The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute."
   repos:
-    - label: "Backend"
+    - label: "Source"
       url: "https://github.com/pero-grubac/IncidentAlert"
-    - label: "Frontend"
-      url: "https://github.com/pero-grubac/IncidentAlertFrontend"
-    - label: "Management"
-      url: "https://github.com/pero-grubac/IncidentAlertFrontend-Mangement"
+  codeOnRequest: true
 image: "../../assets/incident_alert/demo.webp"
 imageAlt: "Incident Alert: the public map of Bosnia and Herzegovina with incident pins and a place picked for a new report, next to a panel with period and category filters and the latest reported incidents"
 video: "/assets/incident_alert/demo.mp4"

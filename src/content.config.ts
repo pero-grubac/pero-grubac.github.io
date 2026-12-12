@@ -66,6 +66,9 @@ const projects = defineCollection({
             .default([]),
           apk: z.string().regex(GITHUB, "apk URL must be under github.com/pero-grubac/").optional(),
           privateRepo: z.boolean().optional(),
+          // The code is private and shown on request: a "Code on request" link
+          // to the contact section, beside the one public showcase repo
+          codeOnRequest: z.boolean().optional(),
           // A system's live demo: one "Open live demo" link per app, e.g.
           // { label: "Public app", url: "https://incident-alert-web.onrender.com" };
           // a single demo can leave the label out
@@ -154,6 +157,8 @@ const projects = defineCollection({
         fail("with several demos, label each by its app (Public app, Moderation app, …)", ["links", "demos"]);
       if (Boolean(p.links.privateRepo) !== (p.links.repos.length === 0))
         fail("either list the repos, or set privateRepo: true with no repos", ["links", "repos"]);
+      if (p.links.codeOnRequest && p.links.repos.length !== 1)
+        fail("codeOnRequest goes with one public showcase repo", ["links", "codeOnRequest"]);
       if (p.links.repos.length === 1 && p.links.repos[0]!.label !== "Source")
         fail('a single repo is labelled "Source"', ["links", "repos", "0", "label"]);
       if (p.links.repos.length > 1 && p.links.repos.some((r) => r.label === "Source"))

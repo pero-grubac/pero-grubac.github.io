@@ -88,15 +88,20 @@ test.describe("home at 1440", () => {
     ]);
     await expect(feature.getByRole("link", { name: "Open live demo of Incident Alert : Public app", exact: true })).toHaveCount(1);
     await expect(feature.locator(".demo-note")).toHaveText("The demo runs on free hosting that sleeps when idle, so the first load can take up to a minute.");
-    // right after Read the case study, before the source links
+    // right after Read the case study; the code is private, so "Code on request"
+    // leads to the contact section, then the public showcase repo
     expect(await feature.locator(".links a").evaluateAll((as) => as.map((a) => a.textContent!.replace(/\s+/g, " ").trim().split(":")[0]))).toEqual([
       "Read the case study",
       "Open live demo of Incident Alert",
       "Open live demo of Incident Alert",
-      "Source code for Incident Alert",
-      "Source code for Incident Alert",
-      "Source code for Incident Alert",
+      "Code on request for Incident Alert",
+      "Source code for Incident Alert ↗",
     ]);
+    expect(await feature.locator(".links a").evaluateAll((as) => as.slice(3).map((a) => [a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
+      ["/#contact", ""],
+      ["https://github.com/pero-grubac/IncidentAlert", "_blank"],
+    ]);
+    await expect(feature.getByRole("link", { name: "Code on request for Incident Alert", exact: true })).toHaveCount(1);
     // Bookstore: one demo, so no app label, and its Swagger UI
     const bookstore = page.locator("#bookstore");
     expect(await bookstore.locator(".links a").evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([

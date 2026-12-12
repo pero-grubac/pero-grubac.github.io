@@ -97,7 +97,12 @@ test.describe("case studies at 1440", () => {
     await expect(page.locator('.crumbs a:text-is("Systems")'), "the breadcrumb leads back to the systems").toHaveAttribute("href", "/#systems");
     await expect(page.locator(".dek")).toHaveText("Citizens report incidents on a map; moderators approve them first.");
     await expect(page.locator(".flow")).toContainText("React apps → ASP.NET services ⇄ RabbitMQ + PostgreSQL");
-    await expect(page.getByRole("link", { name: "Source code for Incident Alert : Backend" })).toHaveCount(1);
+    // the code is private: "Code on request" and the public showcase repo, in the margin
+    const code = page.locator(".part:has(.label:text-is('Code')) a");
+    expect(await code.evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
+      ["Code on request for Incident Alert", "/#contact", ""],
+      ["Source code for Incident Alert ↗", "https://github.com/pero-grubac/IncidentAlert", "_blank"],
+    ]);
     // the live demo at the top: both apps in a new tab, and the note under them
     const demos = page.locator(".primary a");
     await expect(demos).toHaveCount(2);

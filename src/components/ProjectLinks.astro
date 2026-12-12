@@ -1,7 +1,8 @@
 ---
 // A project's actions, in the same order everywhere: case study, live demos
-// and their Swagger UI, open app, APK, then one Source link per repo or a
-// "Private repo" label, and the demo's note under them. The visible text
+// and their Swagger UI, open app, APK, then "Code on request" when the code
+// is private but shown on request, one Source link per repo or a "Private
+// repo" label, and the demo's note under them. The visible text
 // stays short; the accessible name says which project.
 import type { Project } from "../lib/projects";
 
@@ -13,7 +14,7 @@ interface Props {
   short?: boolean;
   /** Open app and Download APK (false: only the repos, as in a case study's margin) */
   actions?: boolean;
-  /** The repo links or the "Private repo" label (false: only the actions) */
+  /** The repo links, "Code on request" or the "Private repo" label (false: only the actions) */
   repos?: boolean;
 }
 
@@ -60,6 +61,13 @@ const { project: p, caseStudy = false, short = false, actions = true, repos = tr
       <a class="lnk" href={p.links.apk} target="_blank" rel="noopener">
         Download APK<span class="sr-only"> of {p.title}</span>
         <span aria-hidden="true"> ↗</span>
+      </a>
+    )
+  }
+  {
+    repos && p.links.codeOnRequest && (
+      <a class="lnk" href="/#contact">
+        Code on request<span class="sr-only"> for {p.title}</span>
       </a>
     )
   }
