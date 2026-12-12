@@ -12,8 +12,9 @@ highlights: []
 stack: ["Spring Boot", "Java", "React", "Vite", "MySQL", "Spring Security", "JWT", "OAuth2", "OpenSSL", "Flyway", "Docker", "Nginx"]
 links:
   repos:
-    - label: "Source"
+    - label: "GitHub"
       url: "https://github.com/pero-grubac/Chat-room"
+  codeOnRequest: true
 image: "../../assets/chatroom/demo.webp"
 imageAlt: "Chat Room: the administrator's security log with registrations, account approvals, emailed sign-in codes and sign-ins with password and code"
 video: "/assets/chatroom/demo.mp4"
@@ -62,4 +63,4 @@ Beyond the decisions above:
 
 The backend has 219 tests and the React app 86. The backend tests need neither MySQL nor Docker: they run the full Spring context on an in-memory H2 database with email and Google mocked, and cover two-factor sign-in and the cookie, bypass attempts, the whole permission matrix, moderation per room, blocking, and the SIEM records. The WAF alone has 49 tests, with 24 attack payloads that must be caught and 11 ordinary sentences that must pass.
 
-The whole stack (the Certificate Controller, MySQL, the backend, Nginx with the React app, and Mailpit to catch the login codes) starts with one Docker Compose command. A smoke test signs in as the administrator through Nginx with the full two-factor flow, calls protected endpoints, signs out, and checks that every certificate verifies against the CA and that MySQL refuses unencrypted connections. CI runs it after the backend and frontend jobs, runs only the jobs whose part changed, caches Maven, npm and the Docker layers, and generates a fresh JWT key so no secret lives in the repository.
+The whole stack (the Certificate Controller, MySQL, the backend, Nginx with the React app, and Mailpit to catch the login codes) starts with one Docker Compose command. A smoke test signs in as the administrator through Nginx with the full two-factor flow, calls protected endpoints, signs out, and checks that every certificate verifies against the CA and that MySQL refuses unencrypted connections. CI runs only the jobs whose part changed: pull requests get the fast backend and frontend jobs, and main also builds the images and runs the smoke test. It caches Maven, npm and the Docker layers, and generates a fresh JWT key so no secret lives in the repository.
