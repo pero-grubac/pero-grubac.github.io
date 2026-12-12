@@ -81,7 +81,7 @@ On a touch screen without a mouse the pages leave these hints out; the Search pi
 | Newsreader and Instrument Sans | Self-hosted from `@fontsource`, subset at build time with HarfBuzz |
 | fontkit and sharp | Social images and favicons, typeset as paths in the site's own fonts |
 | Playwright and axe | Browser tests at 360 and 1440 px, keyboard only, reduced motion, accessibility |
-| Lighthouse CI | Performance, accessibility, best practices and SEO on every push |
+| Lighthouse CI | Performance, accessibility, best practices and SEO on every pull request |
 | GitHub Actions and GitHub Pages | CI and deployment |
 
 ---
@@ -118,7 +118,7 @@ pero-grubac.github.io/
 ├── astro.config.mjs           Static output, trailingSlash "always", sitemap, inlined CSS, font subsetting,
 │                              and a guard for the other repos' paths
 └── .github/workflows/
-    ├── ci.yml                 astro check + build, Playwright tests and Lighthouse on every push and PR
+    ├── ci.yml                 astro check + build and Playwright tests on PRs and main; Lighthouse on PRs
     └── deploy.yml             After CI passes on main: withastro/action → GitHub Pages
 ```
 
@@ -342,12 +342,14 @@ sequenceDiagram
 
 | Workflow | Runs on | What it does |
 |----------|---------|--------------|
-| `ci.yml` | Every push (including `main`) and pull request | Three jobs side by side: `astro check` and `astro build`; the Playwright tests; Lighthouse (reports kept as an artifact) |
-| `deploy.yml` | After **CI passes on `main`**, or a manual run | `withastro/action` builds `dist/` and uploads it; `actions/deploy-pages` publishes it |
+| `ci.yml` | Every pull request, and every push to `main` | Jobs side by side: `astro check` and `astro build`; the Playwright tests; on pull requests, Lighthouse (reports kept as an artifact) |
+| `deploy.yml` | After **CI passes on a push to `main`**, or a manual run from `main` | `withastro/action` builds `dist/` and uploads it; `actions/deploy-pages` publishes it |
 
-Deploy is chained to CI (`workflow_run`): a push to `main` is tested once, and only a green run is published, from exactly the commit that was tested. Documentation-only commits start neither. Nothing deploys from other branches.
+A pull request runs CI once (`pull_request`); pushes to other branches start nothing. Deploy is chained to CI (`workflow_run`): a push to `main` is tested once, and only a green run is published, from exactly the commit that was tested. Documentation-only commits start neither. Nothing deploys from other branches or from a pull request's run.
 
-CI **skips documentation-only changes** (`*.md`, `readme_assets/`, `LICENSE`, `.gitignore`, `.vscode/`), and a newer run on the same branch cancels the older one. Only the build output (`dist/`) is deployed.
+Lighthouse runs on pull requests only: it judges a change before it is merged, `main` gets only merged pull requests, and a noisy performance score never holds back a deploy.
+
+CI **skips documentation-only changes** (the root `*.md`, `readme_assets/`, `LICENSE`, `.gitignore`, `.vscode/`; the case studies in `src/content/` always build), and a newer run on the same pull request or on `main` cancels the older one. Only the build output (`dist/`) is deployed.
 
 The repository's **Settings → Pages → Build and deployment → Source** must be **GitHub Actions**; with "Deploy from a branch", GitHub would publish the repository root instead of `dist/`.
 
@@ -361,4 +363,4 @@ The repository's **Settings → Pages → Build and deployment → Source** must
 - **Set like a printed page.** Paper, ink, rules and two typefaces carry the design; one accent colour marks only what you can act on.
 - **Nothing moves on its own.** Videos play only on hover, click or tap, and with reduced motion only on click or tap.
 - **State in the URL**, so any view of the index can be shared.
-- **Checked on every push**: browser tests, axe and Lighthouse run in CI, and the deploy publishes only a commit that passed them.
+- **Checked before it ships**: browser tests and axe run in CI on every pull request and on `main`, Lighthouse on every pull request, and the deploy publishes only a commit that passed them.
