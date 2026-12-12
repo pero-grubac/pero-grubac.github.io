@@ -80,7 +80,7 @@ const projects = defineCollection({
                   label: text.optional(),
                   url: z
                     .string()
-                    .regex(LIVE, `links.demos: an absolute https URL, such as ${SITE}/bookstore-demo-web/`)
+                    .regex(LIVE, "links.demos: an absolute https URL, such as https://bookstore-web-43ha.onrender.com")
                     .refine(
                       (url) => !ON_SITE.test(url) || APP_PATHS.has(url),
                       "links.demos on this domain must be one of the other repos' apps (src/lib/other-repos.mjs)"

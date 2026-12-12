@@ -83,7 +83,7 @@ test.describe("palette at 1440", () => {
     expect(labels.slice(labels.indexOf("Bookstore") + 1, labels.indexOf("Bookstore") + 3)).toEqual(["Open Bookstore live demo ↗", "Open Bookstore Swagger UI ↗"]);
     await expect(page.locator('#pal-list a[target=_blank][href="https://incident-alert-web.onrender.com"] .hint')).toHaveText("live demo · slow first load");
     await expect(page.locator('#pal-list a[target=_blank][href="https://incident-alert-admin.onrender.com"]')).toHaveCount(1);
-    await expect(page.locator('#pal-list a[target=_blank][href="https://pero-grubac.github.io/bookstore-demo-web/"] .hint')).toHaveText("live demo · slow first load");
+    await expect(page.locator('#pal-list a[target=_blank][href="https://bookstore-web-43ha.onrender.com"] .hint')).toHaveText("live demo · slow first load");
     await expect(page.locator('#pal-list a[target=_blank][href="https://bookstore-demo-api.onrender.com/docs"] .hint')).toHaveText("API docs · slow first load");
     expect(labels.join(" ")).not.toMatch(/theme/i);
     // screen readers hear what the ↗ shows
