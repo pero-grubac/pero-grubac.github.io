@@ -24,8 +24,6 @@ export const OTHER_REPOS = [
   "Monte-Carlo-based-Pi-Calculator-py",
   // Bookstore's live demo
   "bookstore-demo-web",
-  // eMobilityHub's live demo launcher
-  "e-Mobility-Hub",
 ];
 
 /**
@@ -50,4 +48,6 @@ export const REDIRECT_ONLY = {
   // Incident Alert's live demo moved to Render static sites
   IncidentAlertFrontend: "https://incident-alert-web.onrender.com",
   "IncidentAlertFrontend-Mangement": "https://incident-alert-admin.onrender.com",
+  // eMobilityHub's live demo launcher moved to a Render static site
+  "e-Mobility-Hub": "https://emh-launcher.onrender.com",
 };

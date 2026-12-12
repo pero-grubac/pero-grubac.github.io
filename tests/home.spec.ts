@@ -119,13 +119,13 @@ test.describe("home at 1440", () => {
     const hub = page.locator("#e-mobility-hub");
     expect(await hub.locator(".links a").evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
       ["Read the case study: eMobilityHub →", "/projects/e-mobility-hub/", ""],
-      ["Open live demo of eMobilityHub ↗", "https://pero-grubac.github.io/e-Mobility-Hub/", "_blank"],
+      ["Open live demo of eMobilityHub ↗", "https://emh-launcher.onrender.com", "_blank"],
       ["Source code for eMobilityHub ↗", "https://github.com/pero-grubac/e-Mobility-Hub", "_blank"],
     ]);
     await expect(hub.locator(".demo-note")).toHaveText(
       "The demo runs on free hosting that sleeps when idle, so the first load can take up to two minutes while it wakes up. The launcher page lists the demo accounts for every role."
     );
-    await expect(hub.locator('a[href*="onrender.com"]'), "never a Render address").toHaveCount(0);
+    await expect(hub.locator('a[href*="onrender.com"]:not([href="https://emh-launcher.onrender.com"])'), "never a service's Render address").toHaveCount(0);
     await expect(page.locator('#systems .feature:not(#incident-alert, #e-mobility-hub, #bookstore) :text("Open live demo")'), "the other systems have none").toHaveCount(0);
     await expect(page.locator('#systems .feature:not(#bookstore) :text("Swagger UI")'), "and no Swagger UI").toHaveCount(0);
   });

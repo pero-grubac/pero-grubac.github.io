@@ -13,7 +13,7 @@ stack: ["Spring Boot", "Java", "Angular", "TypeScript", "JSP", "MySQL", "Spring 
 links:
   # Only the launcher: it wakes the services and lists the demo accounts
   demos:
-    - url: "https://pero-grubac.github.io/e-Mobility-Hub/"
+    - url: "https://emh-launcher.onrender.com"
   demoNote: "The demo runs on free hosting that sleeps when idle, so the first load can take up to two minutes while it wakes up. The launcher page lists the demo accounts for every role."
   repos:
     - label: "Source"

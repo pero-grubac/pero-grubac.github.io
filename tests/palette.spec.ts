@@ -79,7 +79,7 @@ test.describe("palette at 1440", () => {
     ]);
     expect(labels[labels.indexOf("Incident Alert") + 1]).toBe(demos[0]);
     expect(labels[labels.indexOf("eMobilityHub") + 1]).toBe("Open eMobilityHub live demo ↗");
-    await expect(page.locator('#pal-list a[target=_blank][href="https://pero-grubac.github.io/e-Mobility-Hub/"] .hint')).toHaveText("live demo · slow first load");
+    await expect(page.locator('#pal-list a[target=_blank][href="https://emh-launcher.onrender.com"] .hint')).toHaveText("live demo · slow first load");
     expect(labels.slice(labels.indexOf("Bookstore") + 1, labels.indexOf("Bookstore") + 3)).toEqual(["Open Bookstore live demo ↗", "Open Bookstore Swagger UI ↗"]);
     await expect(page.locator('#pal-list a[target=_blank][href="https://incident-alert-web.onrender.com"] .hint')).toHaveText("live demo · slow first load");
     await expect(page.locator('#pal-list a[target=_blank][href="https://incident-alert-admin.onrender.com"]')).toHaveCount(1);
