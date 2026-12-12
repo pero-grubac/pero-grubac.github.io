@@ -24,17 +24,18 @@ export const OTHER_REPOS = [
   "Monte-Carlo-based-Pi-Calculator-py",
   // Bookstore's live demo
   "bookstore-demo-web",
-  // eMobilityHub's live demo launcher
+  // eMobilityHub's old demo launcher (see UNLINKED_REPOS)
   "e-Mobility-Hub",
 ];
 
 /**
- * Paths in OTHER_REPOS that stay reserved but that the site no longer links.
- * The build test expects every other path in OTHER_REPOS to be linked, and
- * these not to be. None at the moment.
+ * Paths in OTHER_REPOS that stay reserved but that the site no longer links:
+ * eMobilityHub's launcher moved to Render, and the old one still runs here
+ * until its path becomes a redirect page. The build test expects every other
+ * path in OTHER_REPOS to be linked, and these not to be.
  * @type {string[]}
  */
-export const UNLINKED_REPOS = [];
+export const UNLINKED_REPOS = ["e-Mobility-Hub"];
 
 /**
  * Old paths of repos that no longer serve a site on this domain, and where
