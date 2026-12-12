@@ -1,17 +1,21 @@
 name: CI
 
-# Docs-only changes (README, GIF, license) don't need a run.
+# A pull request runs once, as pull_request; pushes run only on main, where
+# a passing run starts the deploy (deploy.yml). Docs-only changes (README,
+# GIF, license) don't need a run. "*.md" is the root README only: the case
+# studies in src/content/ are .md too, and they must build and deploy.
 on:
   pull_request:
     paths-ignore:
-      - "**.md"
+      - "*.md"
       - "readme_assets/**"
       - "LICENSE"
       - ".gitignore"
       - ".vscode/**"
   push:
+    branches: [main]
     paths-ignore:
-      - "**.md"
+      - "*.md"
       - "readme_assets/**"
       - "LICENSE"
       - ".gitignore"
@@ -21,8 +25,8 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-# Three jobs side by side, each building the site itself: the type check and
-# build, the browser tests, and Lighthouse.
+# Jobs side by side, each building the site itself: the type check and
+# build, the browser tests, and on pull requests Lighthouse.
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -63,8 +67,11 @@ jobs:
 
   # Lighthouse on mobile for home, /apps/ and a case study: performance at
   # least 95, accessibility, best practices and SEO 100. Settings in
-  # lighthouserc.json.
+  # lighthouserc.json. Pull requests only: it judges a change before it is
+  # merged, main gets only merged pull requests, and a noisy performance
+  # score never holds back a deploy.
   lighthouse:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
