@@ -75,6 +75,27 @@ test.describe("case studies at 1440", () => {
     ]);
   });
 
+  test("a system: Chat Room, its live demo", async ({ page }) => {
+    await page.goto("/projects/chat-room/", { waitUntil: "networkidle" });
+    const links = page.locator(".primary a");
+    expect(await links.evaluateAll((as) => as.map((a) => [a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([["https://chat-room-web.onrender.com", "_blank"]]);
+    await expect(page.getByRole("link", { name: "Open live demo of Chat Room", exact: true })).toHaveCount(1);
+    await expect(page.locator(".primary .demo-note")).toHaveText(
+      "The demo runs on free hosting that sleeps when idle, so the first load can take up to two minutes while it wakes up. One click signs you in as a user, a moderator or an admin."
+    );
+    // the body links the demo too, and never the API's Render address or the private repo
+    await expect(page.locator('.body a[href="https://chat-room-web.onrender.com"]')).toHaveCount(1);
+    const service = 'a[href*="onrender.com"]:not([href="https://chat-room-web.onrender.com"])';
+    await expect(page.locator(`main ${service}, article ${service}`), "never the API's Render address").toHaveCount(0);
+    await expect(page.locator('a[href*="Chat-room-src"]'), "never the private repo").toHaveCount(0);
+    // the code is private: "Code on request" and the public showcase repo, in the margin
+    const code = page.locator(".part:has(.label:text-is('Code')) a");
+    expect(await code.evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
+      ["Code on request for Chat Room", "/#contact", ""],
+      ["GitHub repo for Chat Room ↗", "https://github.com/pero-grubac/Chat-room", "_blank"],
+    ]);
+  });
+
   test("a system: Bookstore, its live demo and Swagger UI", async ({ page }) => {
     await page.goto("/projects/bookstore/", { waitUntil: "networkidle" });
     expect(await page.$$eval(".crumbs li", (lis) => lis.map((l) => l.textContent!.trim()).join(" / "))).toBe("Home / Systems / Bookstore");
