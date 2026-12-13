@@ -77,7 +77,7 @@ test.describe("home at 1440", () => {
     expect(await page.inputValue("#q"), "q=C%23 restores C#").toBe("C#");
   });
 
-  test("the live demos of Incident Alert, eMobilityHub and Bookstore, and only there", async ({ page }) => {
+  test("the live demos of Incident Alert, eMobilityHub, Chat Room and Bookstore, and only there", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     const feature = page.locator("#incident-alert");
     const demos = feature.locator('.links a:has-text("Open live demo")');
@@ -133,7 +133,21 @@ test.describe("home at 1440", () => {
       "The demo runs on free hosting that sleeps when idle, so the first load can take up to two minutes while it wakes up. The launcher page lists the demo accounts for every role."
     );
     await expect(hub.locator('a[href*="onrender.com"]:not([href="https://emh-launcher.onrender.com"])'), "never a service's Render address").toHaveCount(0);
-    await expect(page.locator('#systems .feature:not(#incident-alert, #e-mobility-hub, #bookstore) :text("Open live demo")'), "the other systems have none").toHaveCount(0);
+    // Chat Room: one demo on its Render static site, never the API's address;
+    // the code is private, so "Code on request" and the public showcase repo
+    const chat = page.locator("#chat-room");
+    expect(await chat.locator(".links a").evaluateAll((as) => as.map((a) => [a.textContent!.replace(/\s+/g, " ").trim(), a.getAttribute("href"), (a as HTMLAnchorElement).target]))).toEqual([
+      ["Read the case study: Chat Room →", "/projects/chat-room/", ""],
+      ["Open live demo of Chat Room ↗", "https://chat-room-web.onrender.com", "_blank"],
+      ["Code on request for Chat Room", "/#contact", ""],
+      ["GitHub repo for Chat Room ↗", "https://github.com/pero-grubac/Chat-room", "_blank"],
+    ]);
+    await expect(chat.getByRole("link", { name: "Open live demo of Chat Room", exact: true })).toHaveCount(1);
+    await expect(chat.locator(".demo-note")).toHaveText(
+      "The demo runs on free hosting that sleeps when idle, so the first load can take up to two minutes while it wakes up. One click signs you in as a user, a moderator or an admin."
+    );
+    await expect(chat.locator('a[href*="onrender.com"]:not([href="https://chat-room-web.onrender.com"])'), "never the API's Render address").toHaveCount(0);
+    await expect(page.locator('#systems .feature:not(#incident-alert, #e-mobility-hub, #chat-room, #bookstore) :text("Open live demo")'), "the other systems have none").toHaveCount(0);
     await expect(page.locator('#systems .feature:not(#bookstore) :text("Swagger UI")'), "and no Swagger UI").toHaveCount(0);
   });
 
